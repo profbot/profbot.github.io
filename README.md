@@ -24,6 +24,10 @@ To use it on your own computer, open `index.html`.
 
 `tools/labeller.html` makes both image sizes and the code for labels. Rename the small file to match the large one, without `-small`.
 
+## Saved progress
+
+Results and unfinished quizzes are kept in the visitor's own browser (localStorage), and are not sent anywhere. Rewording a question resets its result. Name it quizzes can be resumed, but do not count towards the stats.
+
 ## Why it stays fast
 
 The first page loads only the list of systems and eight small pictures. A system's data loads when you open it, and each image loads when it is needed. Extra systems do not slow the first page.

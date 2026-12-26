@@ -33,6 +33,40 @@ var HISTO = (function () {
   function preload(sys, item) { if (item && item.img) new Image().src = src(sys.id, item.img); }
   function lower(t) { return /^([A-Z]{2}|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
 
+  /* ---------- saved progress ---------- */
+  // Kept in this browser only. If storage is blocked, it lasts until the page closes.
+  // histology-stats:   { system: { question id: [times seen, times right, last answer right] } }
+  // histology-session: { quiz: { order: [ids], at: position, missed: [ids] } }
+  var STATS = "histology-stats", SESSION = "histology-session", memory = {};
+  function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return memory[k] || {}; } }
+  function write(k, v) { memory[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full */ } }
+  // The id comes from the text, so adding or moving questions does not mix up the results.
+  function idOf(it) {
+    var t = it.lead ? [it.img, it.stem, it.lead].join("|") : [it.img, it.name, JSON.stringify(it.box || it.at)].join("|"), n = 2166136261;
+    for (var i = 0; i < t.length; i++) n = Math.imul(n ^ t.charCodeAt(i), 16777619);
+    return (n >>> 0).toString(36);
+  }
+  function wrap(sys, items) { return items.map(function (it) { return { sys: sys, it: it, id: sys.id + "/" + idOf(it) }; }); }
+  function record(x, ok) {
+    var all = read(STATS), k = x.id.split("/"), mine = all[k[0]] = all[k[0]] || {}, r = mine[k[1]] || [0, 0, 0];
+    mine[k[1]] = [r[0] + 1, r[1] + (ok ? 1 : 0), ok ? 1 : 0];
+    write(STATS, all);
+  }
+  // Forget results for questions that have been removed or reworded.
+  function prune(sys) {
+    var all = read(STATS), mine = all[sys.id], keep = {}, gone = false;
+    if (!mine) return;
+    sys.questions.forEach(function (q) { keep[idOf(q)] = true; });
+    Object.keys(mine).forEach(function (k) { if (!keep[k]) { delete mine[k]; gone = true; } });
+    if (gone) write(STATS, all);
+  }
+  // Right and weak both go by the latest answer to each question.
+  function progress(id) {
+    var mine = read(STATS)[id] || {}, keys = Object.keys(mine), right = keys.filter(function (k) { return mine[k][2]; }).length;
+    return { done: keys.length, right: right, weak: keys.length - right };
+  }
+  function tally(p) { return p.done ? p.done + " done, " + Math.round(p.right / p.done * 100) + "% right" : "not started"; }
+
   /* ---------- checking a typed name ---------- */
   function norm(t) {
     return t.toLowerCase().replace(/α/g, "alpha").replace(/β/g, "beta").normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/\(.*?\)/g, " ")
@@ -159,9 +193,70 @@ var HISTO = (function () {
 
   /* ---------- pages ---------- */
   function home() {
-    main.append(h("ul", { "class": "systems" }, list.map(function (y) {
-      return h("li", {}, h("a", { href: "#/" + y.id }, h("img", { src: src(y.id, y.cover, true), alt: "", width: 320, height: 213 }), h("span", {}, y.name), y.count ? h("small", {}, y.count + " questions") : null));
-    })));
+    var sum = { done: 0, right: 0, weak: 0 }, sure = false;
+    var items = list.map(function (y) {
+      var p = progress(y.id);
+      sum.done += p.done; sum.right += p.right; sum.weak += p.weak;
+      return h("li", {}, h("a", { href: "#/" + y.id }, h("img", { src: src(y.id, y.cover, true), alt: "", width: 320, height: 213 }),
+        h("div", { "class": "label" }, h("span", {}, y.name), h("small", {}, (y.count ? " - " + y.count + " questions" : "") + " - " + tally(p)))));
+    });
+    main.append(h("div", { "class": "row top" }, h("a", { "class": "btn main", href: "#/weak" }, "Practise weak questions" + (sum.weak ? " (" + sum.weak + ")" : "")),
+      sum.done ? h("span", { "class": "count" }, "All systems: " + tally(sum)) : null), h("ul", { "class": "systems" }, items));
+    if (sum.done || Object.keys(read(SESSION)).length) main.append(h("div", { "class": "reset" }, h("button", { "class": "btn", type: "button", onclick: function (e) {
+      if (!sure) { sure = true; e.target.textContent = "Click again to delete all your stats"; return; }
+      write(STATS, {}); write(SESSION, {}); route();
+    } }, "Reset my stats")));
+  }
+
+  // Weak questions: the ones answered wrongly last time. Every system is ticked to begin with.
+  function weak() {
+    var mine = ticket, left = read(SESSION).weak, note = h("p", { "aria-live": "polite" }), all = h("input", { type: "checkbox", id: "all" });
+    var rows = list.map(function (y) {
+      var n = progress(y.id).weak, tick = h("input", { type: "checkbox" });
+      tick.checked = true; tick.addEventListener("change", update);
+      return { id: y.id, n: n, tick: tick, el: h("li", {}, h("label", {}, tick, h("span", {}, y.name), h("small", {}, n ? n + " to practise" : "none"))) };
+    });
+    var go = h("button", { "class": "btn main", type: "button", onclick: begin });
+    function chosen() { return rows.filter(function (r) { return r.tick.checked; }); }
+    function update() {
+      var on = chosen(), n = on.reduce(function (t, r) { return t + r.n; }, 0);
+      all.checked = on.length === rows.length; all.indeterminate = on.length > 0 && on.length < rows.length;
+      go.disabled = !n; go.textContent = n ? "Practise " + n + (n === 1 ? " question" : " questions") : "Practise";
+      note.textContent = n ? "" : !on.length ? "Tick at least one system." : "Nothing to practise here. Questions you get wrong will appear.";
+    }
+    all.addEventListener("change", function () { rows.forEach(function (r) { r.tick.checked = all.checked; }); update(); });
+    function begin() {
+      go.disabled = true; go.textContent = "Loading...";
+      loadAll(chosen().filter(function (r) { return r.n; }).map(function (r) { return r.id; }), function (systems) {
+        if (mine !== ticket) return;
+        var stats = read(STATS), order = [];
+        systems.forEach(function (sys) {
+          wrap(sys, sys.questions).forEach(function (x) { var r = (stats[sys.id] || {})[x.id.split("/")[1]]; if (r && !r[2]) order.push(x.id); });
+        });
+        if (!order.length) return route();
+        var s = read(SESSION); s.weak = { order: shuffle(order), at: 0, missed: [] }; write(SESSION, s);
+        location.hash = "#/weak/go";
+      });
+    }
+    update();
+    main.append(h("div", { "class": "plain" }, h("h1", {}, "Practise weak questions"), h("p", {}, "These are the questions you got wrong last time. Get one right and it leaves the list."),
+      left && left.at < left.order.length ? h("div", {}, h("a", { "class": "btn", href: "#/weak/go" }, "Carry on from question " + (left.at + 1) + " of " + left.order.length)) : null,
+      h("ul", { "class": "ticks" }, h("li", {}, h("label", {}, all, h("strong", {}, "Everything"))), rows.map(function (r) { return r.el; })), note, h("div", { "class": "row" }, go)));
+  }
+  function weakRun() {
+    var mine = ticket, s = read(SESSION).weak, ids = [];
+    if (!s || !s.order || !s.order.length) return location.replace("#/weak");
+    s.order.forEach(function (k) { var id = k.split("/")[0]; if (ids.indexOf(id) < 0) ids.push(id); });
+    main.append(h("p", {}, "Loading..."));
+    loadAll(ids, function (systems) {
+      if (mine !== ticket) return;
+      main.replaceChildren(h("h1", {}, "Weak questions"));
+      var pool = [];
+      systems.forEach(function (sys) { pool = pool.concat(wrap(sys, sys.questions)); });
+      pool = pool.filter(function (x) { return s.order.indexOf(x.id) > -1; });
+      if (!pool.length) return location.replace("#/weak");
+      run("weak", pool, askQuestion, questionRow, true);
+    });
   }
 
   function slides(sys, key) {
@@ -192,35 +287,49 @@ var HISTO = (function () {
   }
 
   // Runs a set of items one at a time, then shows the ones that were missed.
-  function run(sys, items, ask, row) {
-    var i = 0, missed = [], v = null, box = h("div");
+  // Each answer is saved, so a refresh carries on from the next question.
+  function run(kind, pool, ask, row, track) {
+    var items, i, missed, v = null, box = h("div");
     main.append(box);
     stop = function () { if (v) v.stop(); document.onkeydown = null; };
-    items = shuffle(items);
+    function ids(a) { return a.map(function (x) { return x.id; }); }
+    function save(at) { var s = read(SESSION); s[kind] = { order: ids(items), at: at, missed: ids(missed) }; write(SESSION, s); }
+    function resume() {
+      var old = read(SESSION)[kind], by = {};
+      pool.forEach(function (x) { by[x.id] = x; });
+      if (!old || !old.order || !old.order.length || !old.order.every(function (k) { return by[k]; })) return false;
+      items = old.order.map(function (k) { return by[k]; });
+      missed = (old.missed || []).map(function (k) { return by[k]; }).filter(Boolean);
+      i = old.at || 0;
+      return true;
+    }
     function next() {
       if (v) { v.stop(); v = null; }
       document.onkeydown = null;
       if (i >= items.length) return end();
-      var it = items[i];
-      if (it.img) v = viewer(sys, it.img, "Slide for this question");
-      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (i + 1) + " of " + items.length + ", " + (i - missed.length) + " right"));
+      var x = items[i];
+      credit(x.sys);
+      if (x.it.img) v = viewer(x.sys, x.it.img, "Slide for this question");
+      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (kind === "weak" ? x.sys.title + ": " : "") + (i + 1) + " of " + items.length + ", " + (i - missed.length) + " right",
+        i ? h("button", { "class": "link", type: "button", onclick: function () { again(pool); } }, "Start again") : null));
       box.replaceChildren(v ? h("div", { "class": "desk" }, v.el, side) : h("div", { "class": "plain" }, side));
-      ask(it, side, v, function (ok) { if (!ok) missed.push(it); }, function () { i++; next(); window.scrollTo(0, 0); }, i + 1 === items.length);
-      preload(sys, items[i + 1]);
+      ask(x, side, v, function (ok) { if (!ok) missed.push(x); if (track) record(x, ok); save(i + 1); }, function () { i++; next(); window.scrollTo(0, 0); }, i + 1 === items.length);
+      if (items[i + 1]) preload(items[i + 1].sys, items[i + 1].it);
     }
-    function again(set) { items = shuffle(set); missed = []; i = 0; next(); window.scrollTo(0, 0); }
+    function again(set) { items = shuffle(set); missed = []; i = 0; save(0); next(); window.scrollTo(0, 0); }
     function end() {
+      var s = read(SESSION); delete s[kind]; write(SESSION, s);
       box.replaceChildren(h("div", { "class": "plain" }, h("h1", {}, (items.length - missed.length) + " of " + items.length + " right"),
         h("div", { "class": "row" }, missed.length ? h("button", { "class": "btn main", type: "button", onclick: function () { again(missed); } }, "Retry the ones I missed") : null,
-          h("button", { "class": "btn", type: "button", onclick: function () { again(items); } }, "Start again"), h("a", { "class": "btn", href: "#/" }, "All systems")),
+          h("button", { "class": "btn", type: "button", onclick: function () { again(pool); } }, "Start again"), h("a", { "class": "btn", href: "#/" }, "All systems")),
         missed.length ? h("ul", { "class": "review" }, missed.map(function (m) { return h("li", {}, row(m)); })) : null));
     }
-    next();
+    if (resume()) next(); else again(pool);
   }
 
   function nameIt(sys) {
-    run(sys, sys.cards.filter(function (c) { return c.name; }), function (c, side, v, mark, next, last) {
-      var tries = 0, over = false, say = h("div", { "aria-live": "polite" });
+    run(sys.id + "/name", wrap(sys, sys.cards.filter(function (c) { return c.name; })), function (x, side, v, mark, next, last) {
+      var c = x.it, tries = 0, over = false, say = h("div", { "aria-live": "polite" });
       v.show([c], c, false);
       var input = h("input", { id: "ans", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
       var check = h("button", { "class": "btn main", type: "submit" }, "Check");
@@ -241,11 +350,13 @@ var HISTO = (function () {
         input.select();
       } }, h("label", { "for": "ans" }, c.ask || "What is highlighted?"), input, h("div", { "class": "row" }, check, give)), say);
       if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
-    }, function (c) { return [h("a", { href: "#/" + sys.id + "/slides/" + c.img }, c.name), c.note ? h("p", {}, c.note) : null]; });
+    }, function (x) { return [h("a", { href: "#/" + sys.id + "/slides/" + x.it.img }, x.it.name), x.it.note ? h("p", {}, x.it.note) : null]; }, false);
   }
 
-  function questions(sys) {
-    run(sys, sys.questions, function (q, side, v, mark, next, last) {
+  function questions(sys) { run(sys.id + "/questions", wrap(sys, sys.questions), askQuestion, questionRow, true); }
+  function questionRow(x) { return [h("strong", {}, x.it.lead), h("p", {}, x.it.options[x.it.answer] + ". " + x.it.why)]; }
+  function askQuestion(x, side, v, mark, next, last) {
+      var sys = x.sys, q = x.it;
       if (v) { var on = sys.cards.filter(function (c) { return c.img === q.img && c.name === q.mark; })[0]; if (on) v.show([on], on, false); }
       var done = false, after = h("div", { "class": "side", "aria-live": "polite" });
       var btns = q.options.map(function (o, n) { return h("button", { type: "button", onclick: function () { pick(n); } }, h("b", {}, "ABCDE"[n]), h("span", {}, o)); });
@@ -261,28 +372,35 @@ var HISTO = (function () {
       }
       document.onkeydown = function (e) { var n = "abcde".indexOf(e.key.toLowerCase()); if (n > -1 && !e.ctrlKey && !e.metaKey && !e.altKey) pick(n); };
       side.append(h("p", {}, q.stem), h("p", { "class": "lead" }, q.lead), h("div", { "class": "opts" }, btns), after);
-    }, function (q) { return [h("strong", {}, q.lead), h("p", {}, q.options[q.answer] + ". " + q.why)]; });
   }
 
   /* ---------- loading and moving between pages ---------- */
   function load(id, then) {
     if (loaded[id]) return then(loaded[id]);
-    main.append(h("p", {}, "Loading..."));
-    document.head.append(h("script", { src: "systems/" + id + "/module.js", onload: function () { then(loaded[id]); }, onerror: function () { then(null); } }));
+    document.head.append(h("script", { src: "systems/" + id + "/module.js", onload: function () { if (loaded[id]) prune(loaded[id]); then(loaded[id]); }, onerror: function () { then(null); } }));
   }
+  // Loads several systems and passes on the ones that worked.
+  function loadAll(ids, then) {
+    var left = ids.length, got = [];
+    if (!left) return then(got);
+    ids.forEach(function (id, n) { load(id, function (sys) { got[n] = sys; if (!--left) then(got.filter(Boolean)); }); });
+  }
+  function credit(sys) { foot.replaceChildren((sys ? sys.credit + " " : "") + "For study only. Not for diagnosis."); }
   function route() {
     if (stop) { stop(); stop = null; }
     var p = location.hash.replace(/^#\/?/, "").split("/"), y = list.filter(function (l) { return l.id === p[0]; })[0], mode = p[1] || "questions", mine = ++ticket;
     main.replaceChildren(); nav.replaceChildren(); foot.replaceChildren(); window.scrollTo(0, 0);
-    if (!y) { document.title = "Histology"; foot.append("For study only. Not for diagnosis."); return home(); }
+    if (p[0] === "weak") { document.title = "Weak questions"; credit(); return p[1] === "go" ? weakRun() : weak(); }
+    if (!y) { document.title = "Histology"; credit(); return home(); }
     document.title = y.name + " histology";
     MODES.forEach(function (m) { nav.append(h("a", { href: "#/" + y.id + "/" + m[0], "aria-current": m[0] === mode ? "page" : null }, m[1])); });
+    main.append(h("p", {}, "Loading..."));
     load(y.id, function (sys) {
       if (mine !== ticket) return;
       main.replaceChildren();
       if (!sys) return main.append(h("p", {}, "This system did not load. Check that systems/" + y.id + "/module.js exists and that its id matches the folder."));
       if (!(mode === "slides" && p[2])) main.append(h("h1", {}, y.name));
-      foot.append(sys.credit + " For study only. Not for diagnosis.");
+      credit(sys);
       if (mode === "slides") slides(sys, p[2]); else if (mode === "name") nameIt(sys); else questions(sys);
     });
   }
@@ -313,7 +431,7 @@ var HISTO = (function () {
     return out;
   }
   return {
-    add: function (y) { loaded[y.id] = y; problems(y).forEach(function (m) { console.error("[" + y.id + "] " + m); }); },
+    add: function (y) { loaded[y.id] = y; y.title = (list.filter(function (l) { return l.id === y.id; })[0] || {}).name || y.id; problems(y).forEach(function (m) { console.error("[" + y.id + "] " + m); }); },
     start: function (a) { list = a.map(function (r) { return { id: r[0], name: r[1], cover: r[2], count: r[3] }; }); window.addEventListener("hashchange", route); route(); },
     _judge: judge, _loaded: loaded
   };
