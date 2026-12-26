@@ -160,7 +160,7 @@ var HISTO = (function () {
   /* ---------- pages ---------- */
   function home() {
     main.append(h("ul", { "class": "systems" }, list.map(function (y) {
-      return h("li", {}, h("a", { href: "#/" + y.id }, h("img", { src: src(y.id, y.cover, true), alt: "", width: 320, height: 213 }), h("span", {}, y.name)));
+      return h("li", {}, h("a", { href: "#/" + y.id }, h("img", { src: src(y.id, y.cover, true), alt: "", width: 320, height: 213 }), h("span", {}, y.name), y.count ? h("small", {}, y.count + " questions") : null));
     })));
   }
 
@@ -287,9 +287,23 @@ var HISTO = (function () {
     });
   }
 
+  /* ---------- night mode ---------- */
+  // index.html sets the starting mode before the page is drawn. The choice is kept for next time.
+  (function () {
+    var root = document.documentElement, btn = document.getElementById("night");
+    function label() { btn.textContent = root.dataset.theme === "dark" ? "Day mode" : "Night mode"; }
+    btn.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage blocked */ }
+      label();
+    });
+    label();
+  })();
+
   // Mistakes in a module are listed in the browser console.
   function problems(y) {
-    var out = [];
+    var out = [], entry = list.filter(function (l) { return l.id === y.id; })[0];
+    if (entry && entry.count !== y.questions.length) out.push("registry.js says " + entry.count + " questions but there are " + y.questions.length);
     y.cards.forEach(function (c) { if (!y.images[c.img]) out.push("card uses unknown image " + c.img); });
     y.questions.forEach(function (q, n) {
       if (q.img && !y.images[q.img]) out.push("question " + (n + 1) + " uses unknown image " + q.img);
@@ -300,7 +314,7 @@ var HISTO = (function () {
   }
   return {
     add: function (y) { loaded[y.id] = y; problems(y).forEach(function (m) { console.error("[" + y.id + "] " + m); }); },
-    start: function (a) { list = a.map(function (r) { return { id: r[0], name: r[1], cover: r[2] }; }); window.addEventListener("hashchange", route); route(); },
+    start: function (a) { list = a.map(function (r) { return { id: r[0], name: r[1], cover: r[2], count: r[3] }; }); window.addEventListener("hashchange", route); route(); },
     _judge: judge, _loaded: loaded
   };
 })();

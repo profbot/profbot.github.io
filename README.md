@@ -20,7 +20,7 @@ To use it on your own computer, open `index.html`.
 
 1. Copy `systems/_template` to `systems/<name>` and fill in `module.js`.
 2. Put each image in `img/` and a small copy in `img/t/`, both as `.webp`.
-3. Add one line to `systems/registry.js`.
+3. Add one line to `systems/registry.js`, ending with the number of questions. Update that number when you add or remove questions.
 
 `tools/labeller.html` makes both image sizes and the code for labels. Rename the small file to match the large one, without `-small`.
 

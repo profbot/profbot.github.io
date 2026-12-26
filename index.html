@@ -5,12 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Histology</title>
 <meta name="description" content="Histology practice by system: slides, name the structure, and exam-style questions.">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>
+/* Night mode: the saved choice, or else the device's own setting. */
+(function () {
+  var t = null;
+  try { t = localStorage.getItem("theme"); } catch (e) { /* storage blocked */ }
+  document.documentElement.dataset.theme = t || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+})();
+</script>
+<link rel="icon"href="assets/icon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/courier-prime-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<header><a href="#/" id="home">Histology</a><nav id="nav" aria-label="Pages"></nav></header>
+<header><a href="#/" id="home">Histology</a><nav id="nav" aria-label="Pages"></nav><button id="night" type="button">Night mode</button></header>
 <main id="main" tabindex="-1"><noscript>This site needs JavaScript.</noscript></main>
 <footer id="foot"></footer>
 <script src="assets/app.js"></script>
