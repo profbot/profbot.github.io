@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Labeller</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>main{display:grid;gap:14px}#pad{position:relative;max-width:1000px}#pad img{display:block;width:100%;height:auto}#pad svg{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}pre{background:var(--pale);padding:12px;margin:0;white-space:pre-wrap}</style></head>
+<body><header><a href="../index.html" id="home">Histology</a></header>
+<main><h1>Label a slide</h1>
+<p>Open an image. Click two opposite corners of each box. Copy the code into a card in module.js. The image stays on your computer.</p>
+<div class="row"><input type="file" id="file" accept="image/*" aria-label="Slide image" style="width:auto;border:0"><button class="btn" id="undo" type="button">Undo</button><button class="btn" id="save" type="button">Save as WebP</button></div>
+<div id="pad"></div><pre id="out">No image open.</pre></main>
+<script>
+var pad=document.getElementById("pad"),out=document.getElementById("out"),pts=[],W=0,H=0,svg,im,file="",NS="http://www.w3.org/2000/svg";
+document.getElementById("file").onchange=function(e){var f=e.target.files[0];if(!f)return;file=f.name.replace(/\.\w+$/,"").toLowerCase().replace(/[^a-z0-9]+/g,"-");im=new Image();im.onload=function(){
+  var k=Math.min(1,1000/im.naturalWidth);W=Math.round(im.naturalWidth*k);H=Math.round(im.naturalHeight*k);pts=[];svg=document.createElementNS(NS,"svg");svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.onclick=function(ev){var r=svg.getBoundingClientRect();pts.push([Math.round((ev.clientX-r.left)/r.width*W),Math.round((ev.clientY-r.top)/r.height*H)]);draw()};pad.replaceChildren(im,svg);draw()};im.src=URL.createObjectURL(f)};
+document.getElementById("undo").onclick=function(){pts.pop();draw()};
+document.getElementById("save").onclick=function(){if(!W)return;[[W,H,file],[Math.round(W*Math.min(1,320/W)),Math.round(H*Math.min(1,320/W)),file+"-small"]].forEach(function(s){var c=document.createElement("canvas");c.width=s[0];c.height=s[1];c.getContext("2d").drawImage(im,0,0,s[0],s[1]);c.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=s[2]+".webp";a.click()},"image/webp",.8)})};
+function draw(){if(!svg)return;svg.replaceChildren();var code='"'+file+'": { w: '+W+", h: "+H+', title: "Title" }\n';
+  for(var i=0;i<pts.length;i+=2){var a=pts[i],b=pts[i+1]||[a[0]+4,a[1]+4],x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(a[0]-b[0]),h=Math.abs(a[1]-b[1]),r=document.createElementNS(NS,"rect");
+    [["x",x],["y",y],["width",w],["height",h],["fill","rgba(0,217,174,.35)"],["stroke","#17141f"]].forEach(function(k){r.setAttribute(k[0],k[1])});svg.append(r);
+    if(pts[i+1])code+='{ img: "'+file+'", box: [['+[x,y,w,h].join(", ")+']], name: "Name", also: [], note: "" },\n'}
+  out.textContent=code}
+</script></body></html>
