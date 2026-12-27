@@ -37,7 +37,7 @@ var HISTO = (function () {
   // Kept in this browser only. If storage is blocked, it lasts until the page closes.
   // histology-stats:   { system: { question id: [times seen, times right, last answer right] } }
   // histology-names:   the same, for the labels in Name it. Right means named at the first try.
-  // histology-session: { quiz: { order: [ids], at: position, missed: [ids] } }
+  // histology-session: { quiz: { order: [ids], at: position, missed: [ids], log: [answers so far] } }
   var STATS = "histology-stats", NAMES = "histology-names", SESSION = "histology-session", memory = {};
   function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return memory[k] || {}; } }
   function write(k, v) { memory[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full */ } }
@@ -49,9 +49,17 @@ var HISTO = (function () {
   }
   function wrap(sys, items) { return items.map(function (it) { return { sys: sys, it: it, id: sys.id + "/" + idOf(it) }; }); }
   function named(sys) { return sys.cards.filter(function (c) { return c.name; }); }
+  // Returns the result it replaced, so that an answer can be undone.
   function record(store, x, ok) {
-    var all = read(store), k = x.id.split("/"), mine = all[k[0]] = all[k[0]] || {}, r = mine[k[1]] || [0, 0, 0];
+    var all = read(store), k = x.id.split("/"), mine = all[k[0]] = all[k[0]] || {}, old = mine[k[1]] || null, r = old || [0, 0, 0];
     mine[k[1]] = [r[0] + 1, r[1] + (ok ? 1 : 0), ok ? 1 : 0];
+    write(store, all);
+    return old;
+  }
+  function restore(store, x, old) {
+    var all = read(store), k = x.id.split("/"), mine = all[k[0]];
+    if (!mine) return;
+    if (old) mine[k[1]] = old; else delete mine[k[1]];
     write(store, all);
   }
   // Forget results for questions and labels that have been removed or changed.
@@ -304,92 +312,117 @@ var HISTO = (function () {
   }
 
   // Runs a set of items one at a time, then shows the ones that were missed.
-  // Each answer is saved, so a refresh carries on from the next question.
+  // Each answer is saved, so a refresh carries on from the next question and earlier ones can be looked at again.
+  // log holds one entry per item: { ok: right or not, a: what was answered, was: the result it replaced }
   function run(kind, pool, ask, row, store) {
-    var items, i, missed, v = null, box = h("div");
+    var items, log, i, v = null, box = h("div");
     main.append(box);
     stop = function () { if (v) v.stop(); document.onkeydown = null; };
     function ids(a) { return a.map(function (x) { return x.id; }); }
-    function save(at) { var s = read(SESSION); s[kind] = { order: ids(items), at: at, missed: ids(missed) }; write(SESSION, s); }
+    function missed() { return items.filter(function (x, k) { return log[k] && !log[k].ok; }); }
+    function open() { for (var k = 0; k < items.length; k++) if (!log[k]) return k; return items.length; }
+    function save() { var s = read(SESSION); s[kind] = { order: ids(items), at: open(), missed: ids(missed()), log: log }; write(SESSION, s); }
     function resume() {
       var old = read(SESSION)[kind], by = {};
       pool.forEach(function (x) { by[x.id] = x; });
       if (!old || !old.order || !old.order.length || !old.order.every(function (k) { return by[k]; })) return false;
       items = old.order.map(function (k) { return by[k]; });
-      missed = (old.missed || []).map(function (k) { return by[k]; }).filter(Boolean);
-      i = old.at || 0;
+      // Quizzes saved before answers were kept only say which ones were missed.
+      log = old.log || old.order.slice(0, old.at || 0).map(function (k) { return { ok: (old.missed || []).indexOf(k) < 0 }; });
+      i = open();
       return true;
     }
-    function next() {
+    function go(k) { i = k; show(); window.scrollTo(0, 0); }
+    function show() {
       if (v) { v.stop(); v = null; }
       document.onkeydown = null;
-      if (i >= items.length) return end();
-      var x = items[i];
+      if (i >= items.length) { if (open() === items.length) return end(); i = open(); }
+      var x = items[i], n = i, past = log[n], done = log.filter(Boolean).length;
       credit(x.sys);
       if (x.it.img) v = viewer(x.sys, x.it.img, "Slide for this question");
-      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (WEAK[kind] ? x.sys.title + ": " : "") + (i + 1) + " of " + items.length + ", " + (i - missed.length) + " right",
-        i ? h("button", { "class": "link", type: "button", onclick: function () { again(pool); } }, "Start again") : null));
+      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (WEAK[kind] ? x.sys.title + ": " : "") + (n + 1) + " of " + items.length + ", " + (done - missed().length) + " right",
+        done ? h("button", { "class": "link", type: "button", onclick: function () { again(pool); } }, "Start again") : null));
       box.replaceChildren(v ? h("div", { "class": "desk" }, v.el, side) : h("div", { "class": "plain" }, side));
-      ask(x, side, v, function (ok) { if (!ok) missed.push(x); record(store, x, ok); save(i + 1); }, function () { i++; next(); window.scrollTo(0, 0); }, i + 1 === items.length);
-      if (items[i + 1]) preload(items[i + 1].sys, items[i + 1].it);
+      ask(x, side, v, function (ok, a) { log[n] = { ok: ok, a: a, was: record(store, x, ok) }; save(); }, {
+        next: function () { go(n + 1); },
+        last: n + 1 === items.length && items.every(function (y, k) { return k === n || log[k]; }),
+        back: n ? h("button", { "class": "btn", type: "button", onclick: function () { go(n - 1); } }, "Previous") : null,
+        // Older saved quizzes do not know which result to put back.
+        undo: past && past.was === undefined ? null : h("button", { "class": "btn", type: "button", onclick: function () { restore(store, x, log[n].was); log[n] = null; save(); show(); } }, "Undo answer")
+      }, past);
+      if (items[n + 1]) preload(items[n + 1].sys, items[n + 1].it);
     }
-    function again(set) { items = shuffle(set); missed = []; i = 0; save(0); next(); window.scrollTo(0, 0); }
+    function again(set) { items = shuffle(set); log = []; save(); go(0); }
     function end() {
-      var s = read(SESSION); delete s[kind]; write(SESSION, s);
-      box.replaceChildren(h("div", { "class": "plain" }, h("h1", {}, (items.length - missed.length) + " of " + items.length + " right"),
-        h("div", { "class": "row" }, missed.length ? h("button", { "class": "btn main", type: "button", onclick: function () { again(missed); } }, "Retry the ones I missed") : null,
+      var s = read(SESSION), miss = missed(); delete s[kind]; write(SESSION, s);
+      box.replaceChildren(h("div", { "class": "plain" }, h("h1", {}, (items.length - miss.length) + " of " + items.length + " right"),
+        h("div", { "class": "row" }, miss.length ? h("button", { "class": "btn main", type: "button", onclick: function () { again(miss); } }, "Retry the ones I missed") : null,
+          h("button", { "class": "btn", type: "button", onclick: function () { save(); go(items.length - 1); } }, "Previous"),
           h("button", { "class": "btn", type: "button", onclick: function () { again(pool); } }, "Start again"), h("a", { "class": "btn", href: "#/" }, "All systems")),
-        missed.length ? h("ul", { "class": "review" }, missed.map(function (m) { return h("li", {}, row(m)); })) : null));
+        miss.length ? h("ul", { "class": "review" }, miss.map(function (m) { return h("li", {}, row(m)); })) : null));
     }
-    if (resume()) next(); else again(pool);
+    if (resume()) show(); else again(pool);
+  }
+  // N and P move between questions. Letters typed into a box are left alone.
+  function moveKeys(e, to, done) {
+    var k = e.key.toLowerCase();
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (k === "n" && done) { e.preventDefault(); to.next(); }
+    if (k === "p" && to.back) { e.preventDefault(); to.back.click(); }
   }
 
   function nameIt(sys) { run(sys.id + "/name", wrap(sys, named(sys)), askName, nameRow, NAMES); }
   function nameRow(x) { return [h("a", { href: "#/" + x.sys.id + "/slides/" + x.it.img }, x.it.name), x.it.note ? h("p", {}, x.it.note) : null]; }
-  function askName(x, side, v, mark, next, last) {
+  function askName(x, side, v, mark, to, past) {
       var sys = x.sys, c = x.it, tries = 0, over = false, say = h("div", { "aria-live": "polite" });
       v.show([c], c, false);
       var input = h("input", { id: "ans", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
       var check = h("button", { "class": "btn main", type: "submit" }, "Check");
       var give = h("button", { "class": "btn", type: "button", onclick: function () { finish(false); } }, "Show answer");
-      function finish(ok) {
-        over = true; mark(ok && !tries); input.disabled = true; give.remove(); check.textContent = last ? "See results" : "Next";
+      function finish(ok) { mark(ok && !tries, { text: input.value, ok: ok }); settle(ok); }
+      function settle(ok) {
+        over = true; input.disabled = true; check.textContent = to.last ? "See results" : "Next";
+        if (to.undo) give.replaceWith(to.undo); else give.remove();
         say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + c.name : c.name), c.note && h("p", {}, c.note)));
         check.focus({ preventScroll: true });
-        document.onkeydown = function (e) { if (e.key.toLowerCase() === "n" && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); next(); } };
+        document.onkeydown = function (e) { moveKeys(e, to, true); };
       }
       side.append(h("form", { onsubmit: function (e) {
         e.preventDefault();
-        if (over) return next();
+        if (over) return to.next();
         var r = judge(sys, c, input.value);
         if (r.empty) return input.focus();
         if (r.ok) return finish(true);
         if (!r.vague && ++tries > 1) return finish(false);
         say.replaceChildren(h("div", { "class": "say" + (r.vague ? "" : " bad") }, h("strong", {}, r.vague ? "Close. Be more specific." : r.other ? "Not " + lower(r.other) + ". Try once more." : "Not quite. Try once more.")));
         input.select();
-      } }, h("label", { "for": "ans" }, c.ask || "What is highlighted?"), input, h("div", { "class": "row" }, check, give)), say);
+      } }, h("label", { "for": "ans" }, c.ask || "What is highlighted?"), input, h("div", { "class": "row" }, to.back, check, give)), say);
+      if (past) { input.value = past.a ? past.a.text : ""; settle(past.a ? past.a.ok : past.ok); return; }
       if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
   }
 
   function questions(sys) { run(sys.id + "/questions", wrap(sys, sys.questions), askQuestion, questionRow, STATS); }
   function questionRow(x) { return [h("strong", {}, x.it.lead), h("p", {}, x.it.options[x.it.answer] + ". " + x.it.why)]; }
-  function askQuestion(x, side, v, mark, next, last) {
+  function askQuestion(x, side, v, mark, to, past) {
       var sys = x.sys, q = x.it;
       if (v) { var on = sys.cards.filter(function (c) { return c.img === q.img && c.name === q.mark; })[0]; if (on) v.show([on], on, false); v.hide(q.cover); }
-      var done = false, chosen = -1, after = h("div", { "class": "side", "aria-live": "polite" });
+      var done = false, chosen = -1, after = h("div", { "class": "side", "aria-live": "polite" }), bar = h("div", { "class": "row" }, to.back);
       var btns = q.options.map(function (o, n) { return h("button", { type: "button", onfocus: function () { choose(n); }, onclick: function () { pick(n); } }, h("b", {}, "ABCDE"[n]), h("span", {}, o)); });
       function pick(n) {
         if (done || !btns[n]) return;
+        mark(n === q.answer, n); settle(n, n === q.answer);
+      }
+      function settle(n, ok) {
         done = true;
         if (v) v.reveal();
-        var ok = n === q.answer; mark(ok);
         btns.forEach(function (b, k) { b.disabled = true; if (k === q.answer) b.classList.add("right"); else if (k === n) b.classList.add("wrong"); });
-        var go = h("button", { "class": "btn main", type: "button", onclick: next }, last ? "See results" : "Next");
-        after.append(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Correct" : "The answer is " + "ABCDE"[q.answer]), h("p", {}, q.why)), h("div", {}, go));
+        var go = h("button", { "class": "btn main", type: "button", onclick: to.next }, to.last ? "See results" : "Next");
+        after.append(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Correct" : "The answer is " + "ABCDE"[q.answer]), h("p", {}, q.why)));
+        bar.append(go); if (to.undo) bar.append(to.undo);
         go.focus({ preventScroll: true });
         if (go.getBoundingClientRect().bottom > innerHeight) go.scrollIntoView({ block: "end" });
       }
-      // A to E choose an option, Enter confirms it, and N moves on once it is answered.
+      // A to E choose an option, Enter confirms it, and N moves on once it is answered, and P goes back.
       function choose(n) { chosen = n; btns.forEach(function (b, k) { b.classList.toggle("chosen", k === n); }); }
       document.onkeydown = function (e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
@@ -398,11 +431,10 @@ var HISTO = (function () {
           // Holding Enter must not skip past the explanation. A focused button handles Enter itself.
           if (e.repeat) e.preventDefault();
           else if (!done && chosen > -1 && e.target === document.body) { e.preventDefault(); pick(chosen); }
-        } else if (k === "n") {
-          if (done && !e.repeat) { e.preventDefault(); next(); }
-        } else if (n > -1 && !done && btns[n]) btns[n].focus();
+        } else if (n > -1) { if (!done && btns[n]) btns[n].focus(); } else moveKeys(e, to, done);
       };
-      side.append(h("p", {}, q.stem), h("p", { "class": "lead" }, q.lead), h("div", { "class": "opts" }, btns), h("p", { "class": "keys" }, "Keys: A to E to choose, Enter to confirm, N for next"), after);
+      side.append(h("p", {}, q.stem), h("p", { "class": "lead" }, q.lead), h("div", { "class": "opts" }, btns), h("p", { "class": "keys" }, "Keys: A to E to choose, Enter to confirm, N for next, P for previous"), after, bar);
+      if (past) settle(past.a, past.ok);
   }
 
   /* ---------- loading and moving between pages ---------- */
