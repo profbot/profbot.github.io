@@ -5,7 +5,7 @@ HISTO.start([
   ["cardiovascular", "Cardiovascular", "myocardium", 59],
   ["endocrine", "Endocrine", "graves", 24],
   ["female-reproductive", "Female reproductive", "endometrioid", 28],
-  ["haematology", "Haematology", "cml-blood", 23],
+  ["haematology", "Haematology", "cml-blood", 58],
   ["liver", "Liver", "trichrome", 27],
   ["male-reproductive", "Male reproductive", "bph", 19],
   ["renal", "Renal", "corpuscle", 40],

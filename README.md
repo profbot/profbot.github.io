@@ -4,7 +4,7 @@ Histology practice by system. Each system has questions, a naming quiz and its s
 
 ## Before you make it public
 
-Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (renal, respiratory and cardiovascular). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
+Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (renal, respiratory, cardiovascular and haematology). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
 
 To publish only some systems, delete the other lines from `systems/registry.js` **and** delete their folders. A folder left in a public repository can still be seen.
 
@@ -69,5 +69,22 @@ Cardiovascular images, all resized:
 - Giant cell arteritis, temporal artery: [Nephron](https://commons.wikimedia.org/wiki/File:Giant_cell_arteritis_--_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Aortic stenosis, gross: [CDC, E. P. Ewing Jr](https://commons.wikimedia.org/wiki/File:Aortic_stenosis_rheumatic,_gross_pathology_20G0014_lores.jpg), public domain
 - Cardiac amyloidosis, Congo red: [Nephron](https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+
+Haematology images, all resized:
+
+- Lymph node: [Ed Uthman](https://commons.wikimedia.org/wiki/File:Normal_Lymph_Node.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- Spleen: [Gleiberg](https://commons.wikimedia.org/wiki/File:Milz_(Mensch).jpg), [CC BY-SA 2.0 de](https://creativecommons.org/licenses/by-sa/2.0/de/), cropped, labels covered
+- Thymus: [Gleiberg](https://commons.wikimedia.org/wiki/File:Thymus_(Mensch).jpg), [CC BY-SA 2.0 de](https://creativecommons.org/licenses/by-sa/2.0/de/), labels covered
+- Hassall's corpuscle: [Nephron](https://commons.wikimedia.org/wiki/File:Thymic_corpuscle.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Normal bone marrow: [Mikael Häggström](https://commons.wikimedia.org/wiki/File:Trilineage_hematopoiesis_(original).jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- Hypersegmented neutrophil: [Ed Uthman](https://commons.wikimedia.org/wiki/File:Hypersegmented_neutrophil.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Hereditary spherocytosis: [Paulo Henrique Orlandi Mourao](https://commons.wikimedia.org/wiki/File:Hereditary_Spherocytosis_smear_2010-03-17.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Schistocytes: [Osaro Erhabor](https://commons.wikimedia.org/wiki/File:Schistocytes.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/), cropped
+- Acute lymphoblastic leukaemia: [Animalculist](https://commons.wikimedia.org/wiki/File:Acute_lymphoblastic_leukemia.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Chronic lymphocytic leukaemia: [Mary Ann Thompson](https://commons.wikimedia.org/wiki/File:Chronic_lymphocytic_leukemia.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Smear cells: [Graham Beards](https://commons.wikimedia.org/wiki/File:Smear_cells.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Burkitt lymphoma: [Ed Uthman](https://commons.wikimedia.org/wiki/File:Burkitt_lymphoma,_H%26E.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- Follicular lymphoma: [Nephron](https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_very_low_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Multiple myeloma, bone marrow film: [Osaro Erhabor](https://commons.wikimedia.org/wiki/File:Plasma_Cells_in_Multiple_Myeloma_patient.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 
 Font: Courier Prime Sans, SIL Open Font License (`assets/fonts/LICENSE.md`).
