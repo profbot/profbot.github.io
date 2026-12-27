@@ -5,7 +5,7 @@ var HISTO = (function () {
   "use strict";
   var list = [], loaded = {}, stop = null, ticket = 0;
   var main = document.getElementById("main"), nav = document.getElementById("nav"), foot = document.getElementById("foot");
-  var MODES = [["questions", "Questions"], ["name", "Name it"], ["slides", "Slides"]];
+  var MODES = [["questions", "Questions"], ["name", "Name it"], ["find", "Click on it"], ["pairs", "Look-alikes"], ["slides", "Slides"]];
 
   /* ---------- helpers ---------- */
   function h(tag, attrs) {
@@ -30,25 +30,32 @@ var HISTO = (function () {
     return a;
   }
   function src(id, key, small) { return "systems/" + id + "/img/" + (small ? "t/" : "") + key + ".webp"; }
-  function preload(sys, item) { if (item && item.img) new Image().src = src(sys.id, item.img); }
-  function lower(t) { return /^([A-Z]{2}|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function preload(sys, item) {
+    if (item && item.img) new Image().src = src(sys.id, item.img);
+    if (item && item.a) [item.a, item.b].forEach(function (d) { new Image().src = src(d.sys || sys.id, d.img); });
+  }
+  function lower(t) { return /^([A-Z]{2}|Burkitt|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
 
   /* ---------- saved progress ---------- */
   // Kept in this browser only. If storage is blocked, it lasts until the page closes.
   // histology-stats:   { system: { question id: [times seen, times right, last answer right] } }
   // histology-names:   the same, for the labels in Name it. Right means named at the first try.
+  // histology-finds:   the same, for Click on it. Right means found at the first try.
+  // histology-pairs:   the same, for Look-alikes
   // histology-session: { quiz: { order: [ids], at: position, missed: [ids], log: [answers so far] } }
-  var STATS = "histology-stats", NAMES = "histology-names", SESSION = "histology-session", memory = {};
+  var STATS = "histology-stats", NAMES = "histology-names", FINDS = "histology-finds", ALIKE = "histology-pairs", SESSION = "histology-session", memory = {};
   function read(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return memory[k] || {}; } }
   function write(k, v) { memory[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked or full */ } }
   // The id comes from the text, so adding or moving questions does not mix up the results.
   function idOf(it) {
-    var t = it.lead ? [it.img, it.stem, it.lead].join("|") : [it.img, it.name, JSON.stringify(it.box || it.at)].join("|"), n = 2166136261;
+    var t = it.lead ? [it.img, it.stem, it.lead].join("|") : it.a ? ["pair", it.a.img, it.a.name, it.b.img, it.b.name].join("|") : it.spots ? ["find", it.img, it.name].join("|") : [it.img, it.name, JSON.stringify(it.box || it.at)].join("|"), n = 2166136261;
     for (var i = 0; i < t.length; i++) n = Math.imul(n ^ t.charCodeAt(i), 16777619);
     return (n >>> 0).toString(36);
   }
   function wrap(sys, items) { return items.map(function (it) { return { sys: sys, it: it, id: sys.id + "/" + idOf(it) }; }); }
   function named(sys) { return sys.cards.filter(function (c) { return c.name; }); }
+  function finds(sys) { return sys.finds || []; }
+  function pairs(sys) { return sys.pairs || []; }
   // Returns the result it replaced, so that an answer can be undone.
   function record(store, x, ok) {
     var all = read(store), k = x.id.split("/"), mine = all[k[0]] = all[k[0]] || {}, old = mine[k[1]] || null, r = old || [0, 0, 0];
@@ -63,7 +70,7 @@ var HISTO = (function () {
     write(store, all);
   }
   // Forget results for questions and labels that have been removed or changed.
-  function prune(sys) { sweep(STATS, sys, sys.questions); sweep(NAMES, sys, named(sys)); }
+  function prune(sys) { sweep(STATS, sys, sys.questions); sweep(NAMES, sys, named(sys)); sweep(FINDS, sys, finds(sys)); sweep(ALIKE, sys, pairs(sys)); }
   function sweep(store, sys, items) {
     var all = read(store), mine = all[sys.id], keep = {}, gone = false;
     if (!mine) return;
@@ -134,11 +141,27 @@ var HISTO = (function () {
     if (d.p) return s("path", { d: curve(d.p, true), "class": cls || "" });
     return s("path", { d: curve(d.l, false), "class": cls || "", "stroke-width": d.width, "stroke-linejoin": "round", "stroke-linecap": "round" });
   }
-  function viewer(sys, key, alt) {
+  // How far a point is from a shape, in image pixels. Zero means inside it.
+  function away(d, p) {
+    if (d.e) {
+      var a = -(d.e[4] || 0) * Math.PI / 180, dx = p[0] - d.e[0], dy = p[1] - d.e[1], u = dx * Math.cos(a) - dy * Math.sin(a), w = dx * Math.sin(a) + dy * Math.cos(a);
+      return Math.max(0, (Math.hypot(u / d.e[2], w / d.e[3]) - 1) * Math.min(d.e[2], d.e[3]));
+    }
+    var q = d.p || d.l, best = 1e9, inside = false;
+    q.forEach(function (b, i) {
+      if (!i && !d.p) return;
+      var c = q[(i || q.length) - 1], vx = b[0] - c[0], vy = b[1] - c[1], t = Math.max(0, Math.min(1, ((p[0] - c[0]) * vx + (p[1] - c[1]) * vy) / (vx * vx + vy * vy || 1)));
+      best = Math.min(best, Math.hypot(p[0] - c[0] - t * vx, p[1] - c[1] - t * vy));
+      if (b[1] > p[1] !== c[1] > p[1] && p[0] < (c[0] - b[0]) * (p[1] - b[1]) / (c[1] - b[1]) + b[0]) inside = !inside;
+    });
+    return d.p ? (inside ? 0 : best) : Math.max(0, best - d.width / 2);
+  }
+  function hits(shapes, p, slack) { return (shapes || []).some(function (d) { return away(d, p) <= slack; }); }
+  function viewer(sys, key, alt, tall) {
     var im = sys.images[key], svg = s("svg", { viewBox: "0 0 " + im.w + " " + im.h, "aria-hidden": "true" });
     var stage = h("div", { "class": "stage" }, h("img", { src: src(sys.id, key), alt: alt, draggable: "false", fetchpriority: "high" }), svg);
-    var view = h("div", { "class": "view", style: "aspect-ratio:" + im.w + "/" + im.h + ";width:min(100%,calc(72vh*" + im.w / im.h + "))" }, stage);
-    var z = 1, x = 0, y = 0, pts = {}, gap = null, focus = null;
+    var view = h("div", { "class": "view", style: "aspect-ratio:" + im.w + "/" + im.h + ";width:min(100%,calc(" + (tall || 72) + "vh*" + im.w / im.h + "))" }, stage);
+    var z = 1, x = 0, y = 0, pts = {}, gap = null, focus = null, picked = null, down = null;
     var out = h("button", { type: "button", "aria-label": "Zoom out", onclick: function () { mid(1 / 1.6); } }, "-");
     var inn = h("button", { type: "button", "aria-label": "Zoom in", onclick: function () { mid(1.6); } }, "+");
     function apply() {
@@ -151,7 +174,7 @@ var HISTO = (function () {
     function zoomAt(f, cx, cy) { var n = Math.min(5, Math.max(1, z * f)); x = cx - (cx - x) * n / z; y = cy - (cy - y) * n / z; z = n; focus = null; apply(); }
     function mid(f) { zoomAt(f, view.clientWidth / 2, view.clientHeight / 2); }
     function pos(e) { var r = view.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
-    view.addEventListener("pointerdown", function (e) { pts[e.pointerId] = pos(e); gap = null; });
+    view.addEventListener("pointerdown", function (e) { pts[e.pointerId] = pos(e); gap = null; down = Object.keys(pts).length === 1 && !e.button ? pos(e) : null; });
     view.addEventListener("pointermove", function (e) {
       var was = pts[e.pointerId], p = pos(e), ids = Object.keys(pts);
       if (!was) return;
@@ -164,7 +187,15 @@ var HISTO = (function () {
     });
     function up(e) { delete pts[e.pointerId]; gap = null; }
     window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up);
-    view.addEventListener("dblclick", function (e) { var p = pos(e); if (z > 1.01) zoomAt(0.01, 0, 0); else zoomAt(2.5, p[0], p[1]); });
+    // A click counts as a pick only if the pointer hardly moved, so dragging and pinching are left alone.
+    view.addEventListener("pointerup", function (e) {
+      var p = pos(e), from = down, k = im.w / view.clientWidth;
+      down = null;
+      if (picked && from && Math.hypot(p[0] - from[0], p[1] - from[1]) < 8) picked([Math.round((p[0] - x) / z * k), Math.round((p[1] - y) / z * k)]);
+    });
+    function pick(fn) { picked = fn; view.classList.toggle("pick", !!fn); }
+    function dot(p, ok) { svg.append(s("circle", { cx: p[0], cy: p[1], r: im.w / 90, "class": "dot" + (ok ? " good" : "") })); }
+    view.addEventListener("dblclick", function (e) { if (picked) return; var p = pos(e); if (z > 1.01) zoomAt(0.01, 0, 0); else zoomAt(2.5, p[0], p[1]); });
     view.addEventListener("wheel", function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var p = pos(e); zoomAt(Math.exp(-e.deltaY * .01), p[0], p[1]); }, { passive: false });
     function reframe() {
       if (focus) { var k = view.clientWidth / im.w; z = 2.6; x = view.clientWidth / 2 - focus[0] * k * z; y = view.clientHeight / 2 - focus[1] * k * z; }
@@ -203,7 +234,7 @@ var HISTO = (function () {
     apply();
     var by = im.by ? h("small", { "class": "by" }, "Image: ", h("a", { href: im.page, target: "_blank", rel: "noopener" }, im.by), ", ",
       h("a", { href: im.terms, target: "_blank", rel: "noopener" }, im.licence), im.cropped ? ", " + (im.cropped === true ? "cropped" : im.cropped) : "") : null;
-    return { el: h("div", {}, view, h("div", { "class": "tools" }, by, out, inn)), show: show, hide: hide, reveal: reveal,
+    return { el: h("div", {}, view, h("div", { "class": "tools" }, by, out, inn)), show: show, hide: hide, reveal: reveal, pick: pick, dot: dot, width: im.w,
       stop: function () { ro.disconnect(); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); } };
   }
 
@@ -219,21 +250,41 @@ var HISTO = (function () {
     });
     main.append(h("div", { "class": "row top" }, h("a", { "class": "btn main", href: "#/weak" }, "Practise weak questions" + (sum.weak ? " (" + sum.weak + ")" : "")),
       h("a", { "class": "btn main", href: "#/weak-names" }, "Practise weak labels" + (names.weak ? " (" + names.weak + ")" : "")),
+      h("a", { "class": "btn", href: "#/find" }, "Click on it"), h("a", { "class": "btn", href: "#/pairs" }, "Look-alikes"),
       sum.done ? h("span", { "class": "count" }, "All systems: " + tally(sum)) : null), h("ul", { "class": "systems" }, items));
-    if (sum.done || names.done || Object.keys(read(SESSION)).length) main.append(h("div", { "class": "reset" }, h("button", { "class": "btn", type: "button", onclick: function (e) {
+    if (sum.done || names.done || Object.keys(read(FINDS)).length || Object.keys(read(ALIKE)).length || Object.keys(read(SESSION)).length) main.append(h("div", { "class": "reset" }, h("button", { "class": "btn", type: "button", onclick: function (e) {
       if (!sure) { sure = true; e.target.textContent = "Click again to delete all your stats"; return; }
-      write(STATS, {}); write(NAMES, {}); write(SESSION, {}); route();
+      write(STATS, {}); write(NAMES, {}); write(FINDS, {}); write(ALIKE, {}); write(SESSION, {}); route();
     } }, "Reset my stats")));
   }
 
   // Weak items: the ones answered wrongly last time. Every system is ticked to begin with.
   // Questions and Name it labels each have their own list and their own saved session.
   var WEAK = {
-    "weak": { store: STATS, title: "Weak questions", one: "question", tab: "Questions", items: function (sys) { return sys.questions; },
+    "weak": { store: STATS, ask: askQuestion, row: questionRow, title: "Weak questions", one: "question", tab: "Questions", items: function (sys) { return sys.questions; },
       about: "These are the questions you got wrong last time. Get one right and it leaves the list.", none: "Questions you get wrong will appear." },
-    "weak-names": { store: NAMES, title: "Weak labels", one: "label", tab: "Name it", items: named,
-      about: "These are the labels you missed in Name it, or did not get at the first try. Name one first time and it leaves the list.", none: "Labels you miss in Name it will appear." }
+    "weak-names": { store: NAMES, ask: askName, row: nameRow, title: "Weak labels", one: "label", tab: "Name it", items: named,
+      about: "These are the labels you missed in Name it, or did not get at the first try. Name one first time and it leaves the list.", none: "Labels you miss in Name it will appear." },
+    "weak-find": { store: FINDS, ask: askFind, row: findRow, title: "Weak structures", one: "structure", tab: "Click on it", items: finds,
+      about: "These are the structures you missed in Click on it, or did not find at the first try. Find one first time and it leaves the list.", none: "Structures you miss in Click on it will appear." },
+    "weak-pairs": { store: ALIKE, ask: askPair, row: pairRow, title: "Weak look-alikes", one: "pair", tab: "Look-alikes", items: pairs,
+      about: "These are the look-alikes you mixed up last time. Get a pair right and it leaves the list.", none: "Pairs you mix up will appear." }
   };
+  // Quizzes that mix every system.
+  var MIXED = {
+    "find": { store: FINDS, ask: askFind, row: findRow, title: "Click on it", items: finds },
+    "pairs": { store: ALIKE, ask: askPair, row: pairRow, title: "Look-alikes", items: pairs }
+  };
+  function mixed(kind) {
+    var K = MIXED[kind], mine = ticket, pool = [];
+    main.append(h("p", {}, "Loading..."));
+    loadAll(list.map(function (y) { return y.id; }), function (systems) {
+      if (mine !== ticket) return;
+      main.replaceChildren(h("h1", {}, K.title));
+      systems.forEach(function (sys) { pool = pool.concat(wrap(sys, K.items(sys))); });
+      if (pool.length) run(kind, pool, K.ask, K.row, K.store);
+    });
+  }
   function weak(kind) {
     var K = WEAK[kind], mine = ticket, left = read(SESSION)[kind], note = h("p", { "aria-live": "polite" }), all = h("input", { type: "checkbox", id: "all" });
     var rows = list.map(function (y) {
@@ -273,15 +324,15 @@ var HISTO = (function () {
     if (!s || !s.order || !s.order.length) return location.replace("#/" + kind);
     s.order.forEach(function (k) { var id = k.split("/")[0]; if (ids.indexOf(id) < 0) ids.push(id); });
     main.append(h("p", {}, "Loading..."));
-    loadAll(ids, function (systems) {
+    loadAll(ids, function (systems) { partners(systems, function () {
       if (mine !== ticket) return;
       main.replaceChildren(h("h1", {}, K.title));
       var pool = [];
       systems.forEach(function (sys) { pool = pool.concat(wrap(sys, K.items(sys))); });
       pool = pool.filter(function (x) { return s.order.indexOf(x.id) > -1; });
       if (!pool.length) return location.replace("#/" + kind);
-      if (K.store === NAMES) run(kind, pool, askName, nameRow, NAMES); else run(kind, pool, askQuestion, questionRow, STATS);
-    });
+      run(kind, pool, K.ask, K.row, K.store);
+    }); });
   }
 
   function slides(sys, key) {
@@ -340,16 +391,17 @@ var HISTO = (function () {
       var x = items[i], n = i, past = log[n], done = log.filter(Boolean).length;
       credit(x.sys);
       if (x.it.img) v = viewer(x.sys, x.it.img, "Slide for this question");
-      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (WEAK[kind] ? x.sys.title + ": " : "") + (n + 1) + " of " + items.length + ", " + (done - missed().length) + " right",
+      var side = h("div", { "class": "side" }, h("p", { "class": "count" }, (WEAK[kind] || MIXED[kind] ? x.sys.title + ": " : "") + (n + 1) + " of " + items.length + ", " + (done - missed().length) + " right",
         done ? h("button", { "class": "link", type: "button", onclick: function () { again(pool); } }, "Start again") : null));
-      box.replaceChildren(v ? h("div", { "class": "desk" }, v.el, side) : h("div", { "class": "plain" }, side));
-      ask(x, side, v, function (ok, a) { log[n] = { ok: ok, a: a, was: record(store, x, ok) }; save(); }, {
+      box.replaceChildren(v ? h("div", { "class": "desk" }, v.el, side) : h("div", { "class": x.it.a ? "" : "plain" }, side));
+      var own = ask(x, side, v, function (ok, a) { log[n] = { ok: ok, a: a, was: record(store, x, ok) }; save(); }, {
         next: function () { go(n + 1); },
         last: n + 1 === items.length && items.every(function (y, k) { return k === n || log[k]; }),
         back: n ? h("button", { "class": "btn", type: "button", onclick: function () { go(n - 1); } }, "Previous") : null,
         // Older saved quizzes do not know which result to put back.
         undo: past && past.was === undefined ? null : h("button", { "class": "btn", type: "button", onclick: function () { restore(store, x, log[n].was); log[n] = null; save(); show(); } }, "Undo answer")
       }, past);
+      if (own) v = own;
       if (items[n + 1]) preload(items[n + 1].sys, items[n + 1].it);
     }
     function again(set) { items = shuffle(set); log = []; save(); go(0); }
@@ -399,6 +451,103 @@ var HISTO = (function () {
       } }, h("label", { "for": "ans" }, c.ask || "What is highlighted?"), input, h("div", { "class": "row" }, to.back, check, give)), say);
       if (past) { input.value = past.a ? past.a.text : ""; settle(past.a ? past.a.ok : past.ok); return; }
       if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
+  }
+
+  /* ---------- click on it ---------- */
+  // spots are all the places that count as right. maybe marks places that are not clear enough to count either way.
+  function findIt(sys) { run(sys.id + "/find", wrap(sys, finds(sys)), askFind, findRow, FINDS); }
+  function findRow(x) { return [h("a", { href: "#/" + x.sys.id + "/slides/" + x.it.img }, x.it.name), h("p", {}, x.it.note)]; }
+  // Names the smallest marked thing at a point, so that a wrong click still teaches something.
+  function thing(sys, f, p) {
+    var best = null, size = 1e9;
+    finds(sys).concat(sys.cards).forEach(function (c) {
+      var a = c.spots || c.at;
+      if (c.img !== f.img || !a || !c.name || one(norm(c.name)) === one(norm(f.name))) return;
+      a.forEach(function (d) {
+        if (away(d, p) > 0) return;
+        var q = d.p || d.l, n = d.e ? 4 * d.e[2] * d.e[3] : [0, 1].reduce(function (t, i) { var m = q.map(function (o) { return o[i]; }); return t * (Math.max.apply(0, m) - Math.min.apply(0, m) + (d.width || 0)); }, 1);
+        if (n < size) { size = n; best = c.name; }
+      });
+    });
+    return best;
+  }
+  function askFind(x, side, v, mark, to, past) {
+    var sys = x.sys, f = x.it, tries = 0, seen = [], say = h("div", { "aria-live": "polite" }), slack = v.width * .012;
+    var give = h("button", { "class": "btn", type: "button", onclick: function () { finish(false); } }, "Show answer"), row = h("div", { "class": "row" }, to.back, give);
+    function finish(ok) { mark(ok && !tries, { ok: ok, seen: seen }); settle(ok); }
+    function settle(ok) {
+      var go = h("button", { "class": "btn main", type: "button", onclick: to.next }, to.last ? "See results" : "Next");
+      v.pick(null); v.show([], { at: f.spots }, false);
+      seen.forEach(function (p, n) { v.dot(p, ok && n === seen.length - 1); });
+      say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + f.name : f.name + " is outlined on the slide"), h("p", {}, f.note)));
+      give.replaceWith(go); if (to.undo) row.append(to.undo);
+      go.focus({ preventScroll: true });
+      if (go.getBoundingClientRect().bottom > innerHeight) go.scrollIntoView({ block: "end" });
+      document.onkeydown = function (e) { moveKeys(e, to, true); };
+    }
+    function hint(bad, text) { say.replaceChildren(h("div", { "class": "say" + (bad ? " bad" : "") }, h("strong", {}, text))); }
+    side.append(h("p", { "class": "lead" }, f.ask), h("p", { "class": "count" }, "Click or tap the slide. Use + to zoom in."), say, row);
+    if (past) { seen = past.a.seen; settle(past.a.ok); return; }
+    v.pick(function (p) {
+      if (hits(f.spots, p, slack)) { seen.push(p); return finish(true); }
+      if (hits(f.maybe, p, slack)) return hint(false, "That one is not clear enough to count. Pick a better example.");
+      seen.push(p); v.dot(p);
+      if (tries++) return finish(false);
+      var other = thing(sys, f, p);
+      hint(true, (other ? "You clicked: " + lower(other) + "." : "Not there.") + " Try once more.");
+    });
+    document.onkeydown = function (e) { moveKeys(e, to, false); };
+  }
+
+  /* ---------- look-alikes ---------- */
+  // Some pairs use a picture from another system, so that system has to be loaded as well.
+  function partners(systems, then) {
+    var need = [];
+    systems.forEach(function (sys) { pairs(sys).forEach(function (q) { [q.a, q.b].forEach(function (d) { if (d.sys && !loaded[d.sys] && need.indexOf(d.sys) < 0) need.push(d.sys); }); }); });
+    loadAll(need, then);
+  }
+  function pairIt(sys) {
+    var mine = ticket;
+    partners([sys], function () { if (mine === ticket) run(sys.id + "/pairs", wrap(sys, pairs(sys)), askPair, pairRow, ALIKE); });
+  }
+  function pairRow(x) { return [h("strong", {}, x.it.a.name + " or " + lower(x.it.b.name)), h("p", {}, x.it.key)]; }
+  function askPair(x, side, unused, mark, to, past) {
+    // Which one is asked for, and which side it is on, change each time.
+    var q = x.it, flip = past ? past.a.flip : Math.random() < .5, want = past ? past.a.want : Math.random() < .5 ? 0 : 1, done = false;
+    var both = flip ? [q.b, q.a] : [q.a, q.b], after = h("div", { "class": "side", "aria-live": "polite" }), row = h("div", { "class": "row" }, to.back);
+    var views = both.map(function (d, n) {
+      var sys = loaded[d.sys || x.sys.id], v = viewer(sys, d.img, "Picture " + "AB"[n], 46), on = d.mark && sys.cards.filter(function (c) { return c.img === d.img && c.name === d.mark; })[0];
+      if (on) v.show([on], on, false);
+      v.hide(d.cover);
+      return v;
+    });
+    var notes = both.map(function () { return h("div"); });
+    var btns = both.map(function (d, n) { return h("button", { type: "button", onclick: function () { pick(n); } }, h("b", {}, "AB"[n]), h("span", {}, "This one")); });
+    function pick(n) { if (done) return; mark(n === want, { n: n, flip: flip, want: want }); settle(n); }
+    function settle(n) {
+      var ok = n === want, go = h("button", { "class": "btn main", type: "button", onclick: to.next }, to.last ? "See results" : "Next");
+      done = true;
+      both.forEach(function (d, k) {
+        views[k].reveal(); btns[k].disabled = true; btns[k].lastChild.textContent = d.name;
+        if (k === want) btns[k].classList.add("right"); else if (k === n) btns[k].classList.add("wrong");
+        notes[k].replaceChildren(h("p", {}, d.tell));
+      });
+      after.append(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Correct" : "It was " + "AB"[want]), h("p", {}, q.key)));
+      row.append(go); if (to.undo) row.append(to.undo);
+      go.focus({ preventScroll: true });
+      if (go.getBoundingClientRect().bottom > innerHeight) go.scrollIntoView({ block: "end" });
+    }
+    side.append(h("p", { "class": "lead" }, "Which one shows " + (both[want].ask || lower(both[want].name)) + "?"),
+      h("div", { "class": "pair" }, both.map(function (d, n) { return h("div", { "class": "half" }, views[n].el, h("div", { "class": "opts" }, btns[n]), notes[n]); })),
+      h("p", { "class": "keys" }, "Keys: A or B to choose, Enter to confirm, N for next, P for previous"), after, row);
+    document.onkeydown = function (e) {
+      var n = "ab".indexOf(e.key.toLowerCase());
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === "Enter" && e.repeat) e.preventDefault();
+      else if (n > -1 && e.key.length === 1) { if (!done) btns[n].focus(); } else moveKeys(e, to, done);
+    };
+    if (past) settle(past.a.n);
+    return { stop: function () { views.forEach(function (v) { v.stop(); }); } };
   }
 
   function questions(sys) { run(sys.id + "/questions", wrap(sys, sys.questions), askQuestion, questionRow, STATS); }
@@ -458,6 +607,11 @@ var HISTO = (function () {
       Object.keys(WEAK).forEach(function (k) { nav.append(h("a", { href: "#/" + k, "aria-current": k === p[0] ? "page" : null }, WEAK[k].tab)); });
       return p[1] === "go" ? weakRun(p[0]) : weak(p[0]);
     }
+    if (MIXED[p[0]]) {
+      document.title = MIXED[p[0]].title; credit();
+      Object.keys(MIXED).forEach(function (k) { nav.append(h("a", { href: "#/" + k, "aria-current": k === p[0] ? "page" : null }, MIXED[k].title)); });
+      return mixed(p[0]);
+    }
     if (!y) { document.title = "Histology"; credit(); return home(); }
     document.title = y.name + " histology";
     MODES.forEach(function (m) { nav.append(h("a", { href: "#/" + y.id + "/" + m[0], "aria-current": m[0] === mode ? "page" : null }, m[1])); });
@@ -468,7 +622,9 @@ var HISTO = (function () {
       if (!sys) return main.append(h("p", {}, "This system did not load. Check that systems/" + y.id + "/module.js exists and that its id matches the folder."));
       if (!(mode === "slides" && p[2])) main.append(h("h1", {}, y.name));
       credit(sys);
-      if (mode === "slides") slides(sys, p[2]); else if (mode === "name") nameIt(sys); else questions(sys);
+      if (mode === "slides") slides(sys, p[2]); else if (mode === "name") nameIt(sys);
+      else if (mode === "find" || mode === "pairs") { if ((mode === "find" ? finds : pairs)(sys).length) (mode === "find" ? findIt : pairIt)(sys); else main.append(h("p", {}, "None for this system yet.")); }
+      else questions(sys);
     });
   }
 
@@ -490,6 +646,12 @@ var HISTO = (function () {
     var out = [], entry = list.filter(function (l) { return l.id === y.id; })[0];
     if (entry && entry.count !== y.questions.length) out.push("registry.js says " + entry.count + " questions but there are " + y.questions.length);
     y.cards.forEach(function (c) { if (!y.images[c.img]) out.push("card uses unknown image " + c.img); });
+    finds(y).forEach(function (f) { if (!y.images[f.img]) out.push("click on it uses unknown image " + f.img); });
+    pairs(y).forEach(function (q) { [q.a, q.b].forEach(function (d) {
+      if (d.sys) return;
+      if (!y.images[d.img]) out.push("look-alike uses unknown image " + d.img);
+      if (d.mark && !y.cards.some(function (c) { return c.img === d.img && c.name === d.mark; })) out.push("look-alike highlights unknown card " + d.mark);
+    }); });
     y.questions.forEach(function (q, n) {
       if (q.img && !y.images[q.img]) out.push("question " + (n + 1) + " uses unknown image " + q.img);
       if (q.mark && !y.cards.some(function (c) { return c.img === q.img && c.name === q.mark; })) out.push("question " + (n + 1) + " highlights unknown card " + q.mark);
@@ -500,6 +662,6 @@ var HISTO = (function () {
   return {
     add: function (y) { loaded[y.id] = y; y.title = (list.filter(function (l) { return l.id === y.id; })[0] || {}).name || y.id; problems(y).forEach(function (m) { console.error("[" + y.id + "] " + m); }); },
     start: function (a) { list = a.map(function (r) { return { id: r[0], name: r[1], cover: r[2], count: r[3] }; }); window.addEventListener("hashchange", route); route(); },
-    _judge: judge, _loaded: loaded
+    _judge: judge, _away: away, _loaded: loaded
   };
 })();

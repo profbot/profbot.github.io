@@ -1,6 +1,6 @@
 # Histology
 
-Histology practice by system. Each system has questions, a naming quiz and its slides. No build step.
+Histology practice by system. Each system has questions, a naming quiz, structures to click on, look-alikes to tell apart and its slides. No build step.
 
 ## Before you make it public
 
@@ -24,9 +24,18 @@ To use it on your own computer, open `index.html`.
 
 `tools/labeller.html` makes both image sizes and the code for labels. Rename the small file to match the large one, without `-small`.
 
+## Click on it and Look-alikes
+
+Both are optional lists in `module.js`:
+
+- `finds`: `img`, `name`, `ask`, `note` and `spots`, which must mark **every** place on the slide that is right. Use `maybe` for places that are too unclear to count either way.
+- `pairs`: two sides, `a` and `b`, each with `img`, `name` and `tell`, plus a `key` that says how to separate them. A side can also have `ask` (the name with "a" or "the", for the question), `mark` (the name of a label to highlight), `cover` (boxes over printed text) and `sys` (when the picture is in another system).
+
+Shapes are in image pixels: `{"e": [cx, cy, rx, ry, angle]}`, `{"p": [[x, y], ...]}` for an area, or `{"l": [[x, y], ...], "width": n}` for a line.
+
 ## Saved progress
 
-Results and unfinished quizzes are kept in the visitor's own browser (localStorage), and are not sent anywhere. Undoing an answer puts the earlier result back. Rewording a question resets its result. Name it results are kept separately: they feed the weak labels list, but do not count towards the stats on the home page.
+Results and unfinished quizzes are kept in the visitor's own browser (localStorage), and are not sent anywhere. Undoing an answer puts the earlier result back. Rewording a question resets its result. Name it results are kept separately: they feed the weak labels list, but do not count towards the stats on the home page. Click on it and Look-alikes work the same way.
 
 ## Why it stays fast
 
