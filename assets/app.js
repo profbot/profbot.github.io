@@ -178,6 +178,9 @@ var HISTO = (function () {
       if (active && active.at) outline(active.at);
       reframe();
     }
+    // Hides printed text that would give the answer away, until the question is answered.
+    function hide(boxes) { (boxes || []).forEach(function (b) { svg.append(s("rect", { x: b[0], y: b[1], width: b[2], height: b[3], "class": "box veil" })); }); }
+    function reveal() { svg.querySelectorAll(".veil").forEach(function (r) { r.remove(); }); }
     function outline(at) {
       var id = "m" + (++uid), all = { x: 0, y: 0, width: im.w, height: im.h };
       var cut = s("mask", Object.assign({ id: id, maskUnits: "userSpaceOnUse" }, all), s("rect", Object.assign({ fill: "#fff" }, all)));
@@ -191,8 +194,8 @@ var HISTO = (function () {
     }
     apply();
     var by = im.by ? h("small", { "class": "by" }, "Image: ", h("a", { href: im.page, target: "_blank", rel: "noopener" }, im.by), ", ",
-      h("a", { href: im.terms, target: "_blank", rel: "noopener" }, im.licence), im.cropped ? ", cropped" : "") : null;
-    return { el: h("div", {}, view, h("div", { "class": "tools" }, by, out, inn)), show: show,
+      h("a", { href: im.terms, target: "_blank", rel: "noopener" }, im.licence), im.cropped ? ", " + (im.cropped === true ? "cropped" : im.cropped) : "") : null;
+    return { el: h("div", {}, view, h("div", { "class": "tools" }, by, out, inn)), show: show, hide: hide, reveal: reveal,
       stop: function () { ro.disconnect(); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); } };
   }
 
@@ -372,12 +375,13 @@ var HISTO = (function () {
   function questionRow(x) { return [h("strong", {}, x.it.lead), h("p", {}, x.it.options[x.it.answer] + ". " + x.it.why)]; }
   function askQuestion(x, side, v, mark, next, last) {
       var sys = x.sys, q = x.it;
-      if (v) { var on = sys.cards.filter(function (c) { return c.img === q.img && c.name === q.mark; })[0]; if (on) v.show([on], on, false); }
+      if (v) { var on = sys.cards.filter(function (c) { return c.img === q.img && c.name === q.mark; })[0]; if (on) v.show([on], on, false); v.hide(q.cover); }
       var done = false, chosen = -1, after = h("div", { "class": "side", "aria-live": "polite" });
       var btns = q.options.map(function (o, n) { return h("button", { type: "button", onfocus: function () { choose(n); }, onclick: function () { pick(n); } }, h("b", {}, "ABCDE"[n]), h("span", {}, o)); });
       function pick(n) {
         if (done || !btns[n]) return;
         done = true;
+        if (v) v.reveal();
         var ok = n === q.answer; mark(ok);
         btns.forEach(function (b, k) { b.disabled = true; if (k === q.answer) b.classList.add("right"); else if (k === n) b.classList.add("wrong"); });
         var go = h("button", { "class": "btn main", type: "button", onclick: next }, last ? "See results" : "Next");

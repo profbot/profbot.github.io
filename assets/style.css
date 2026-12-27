@@ -51,6 +51,7 @@ ul{list-style:none;margin:0;padding:0}
 .ring{fill:none;stroke:var(--mark);stroke-width:calc(3px/var(--z,1));vector-effect:non-scaling-stroke}
 .box{fill:#fff;stroke:#17141f;stroke-width:1.5;vector-effect:non-scaling-stroke}
 .box.on{fill:var(--mark)}
+.box.veil{fill:#d9dbe2}
 .stage text{font-weight:700;fill:#17141f;text-anchor:middle;dominant-baseline:central}
 .tools{display:flex;gap:8px;justify-content:flex-end;margin-top:8px}
 .tools button,.btn{border:1.5px solid var(--ink);background:var(--bg);border-radius:4px;padding:9px 14px;line-height:1.2;text-decoration:none;color:var(--ink);display:inline-block}

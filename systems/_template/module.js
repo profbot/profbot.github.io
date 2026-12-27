@@ -17,6 +17,7 @@ HISTO.add({
   ],
 
   // answer counts from 0. img and mark (the name of a card to highlight) are optional.
+  // cover: [[left, top, width, height]] hides printed text that gives the answer away, until it is answered.
   questions: [
     { img: "example", stem: "Short clinical stem.", lead: "What is the diagnosis?",
       options: ["A", "B", "C", "D", "E"], answer: 0, why: "Why it is right, and why the closest option is wrong." }

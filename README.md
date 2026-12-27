@@ -4,7 +4,7 @@ Histology practice by system. Each system has questions, a naming quiz and its s
 
 ## Before you make it public
 
-Only some **renal** images are cleared for public use: the Human Protein Atlas slides, and the pictures with a credit below them on the site. The other renal images, and those in the other seven systems, come from lecture slides and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
+Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (renal, respiratory and cardiovascular). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
 
 To publish only some systems, delete the other lines from `systems/registry.js` **and** delete their folders. A folder left in a public repository can still be seen.
 
@@ -48,5 +48,26 @@ Openly licensed renal disease images. All were resized, and the ones marked were
 - Dense deposit disease, electron microscopy: [Ponticelli et al., Front Med 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC10704907/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped
 - Papillary necrosis: [Gaudji et al., Biomedicines 2023](https://pmc.ncbi.nlm.nih.gov/articles/PMC9855351/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped
 - Polycystic kidney disease: [Nephron](https://commons.wikimedia.org/wiki/File:Polycystic_kidney_disease_--_very_low_mag.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+Respiratory images, all resized:
+
+- Respiratory zone, diagram: [OpenStax College](https://commons.wikimedia.org/wiki/File:2309_The_Respiratory_Zone.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), labels covered
+- Alveolus, diagram: [OpenStax College](https://commons.wikimedia.org/wiki/File:2310_Structures_of_the_Respiratory_Zone.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), cropped, labels covered
+- Emphysema: [Nephron](https://commons.wikimedia.org/wiki/File:Emphysema_low_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Bronchiectasis, gross lung: [Yale Rosen](https://commons.wikimedia.org/wiki/File:Bronchiectasis_(3705143401).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- Honeycomb change: [Mutleysmith](https://commons.wikimedia.org/wiki/File:Honeycomb_change.jpg), public domain
+- Fibroblast focus: [Mutleysmith](https://commons.wikimedia.org/wiki/File:Fibroblast_focus.jpg), public domain
+- Sarcoidosis, lymph node: [Yale Rosen](https://commons.wikimedia.org/wiki/File:Sarcoidosis_-_Lymph_node_-_non-necrotizing_granulomas_(6201134703).jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- Asbestos bodies: [Nephron](https://commons.wikimedia.org/wiki/File:Ferruginous_body.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Mesothelioma: [Nephron](https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_intermed_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Large cell carcinoma: [Armed Forces Institute of Pathology](https://commons.wikimedia.org/wiki/File:Large_cell_carcinoma_of_the_lung_.jpg), public domain
+
+Cardiovascular images, all resized:
+
+- Intercalated discs: [S. Girod, A. Becker](https://commons.wikimedia.org/wiki/File:Glanzstreifen.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
+- Purkinje fibres: [A. Scalese, M. Häggström](https://commons.wikimedia.org/wiki/File:Endocardium_and_subendocardium_histology.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), labels covered
+- Giant cell arteritis, temporal artery: [Nephron](https://commons.wikimedia.org/wiki/File:Giant_cell_arteritis_--_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Aortic stenosis, gross: [CDC, E. P. Ewing Jr](https://commons.wikimedia.org/wiki/File:Aortic_stenosis_rheumatic,_gross_pathology_20G0014_lores.jpg), public domain
+- Cardiac amyloidosis, Congo red: [Nephron](https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
 
 Font: Courier Prime Sans, SIL Open Font License (`assets/fonts/LICENSE.md`).
