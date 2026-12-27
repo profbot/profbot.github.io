@@ -58,7 +58,8 @@ HISTO.add({
     "tb-primary": {"w": 504, "h": 330, "title": "Primary tuberculosis, gross lung"},
     "asbestos": {"w": 920, "h": 1100, "title": "Asbestos bodies", "page": "https://commons.wikimedia.org/wiki/File:Ferruginous_body.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"},
     "mesothelioma": {"w": 1280, "h": 853, "title": "Mesothelioma", "page": "https://commons.wikimedia.org/wiki/File:Malignant_epithelioid_mesothelioma_-_intermed_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"},
-    "large-cell": {"w": 701, "h": 512, "title": "Large cell carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Large_cell_carcinoma_of_the_lung_.jpg", "by": "Armed Forces Institute of Pathology", "licence": "Public domain", "terms": "https://commons.wikimedia.org/wiki/File:Large_cell_carcinoma_of_the_lung_.jpg"}
+    "large-cell": {"w": 701, "h": 512, "title": "Large cell carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Large_cell_carcinoma_of_the_lung_.jpg", "by": "Armed Forces Institute of Pathology", "licence": "Public domain", "terms": "https://commons.wikimedia.org/wiki/File:Large_cell_carcinoma_of_the_lung_.jpg"},
+    "alveolar-duct": {"w": 1280, "h": 960, "title": "Alveolar duct", "page": "https://commons.wikimedia.org/wiki/File:Alveolar_duct2.JPG", "by": "Jpogi", "licence": "public domain", "terms": "https://commons.wikimedia.org/wiki/File:Alveolar_duct2.JPG"}
   },
 
   cards: [
@@ -130,7 +131,8 @@ HISTO.add({
     {"img": "tb-primary", "note": "Ghon complex: a yellow caseous lesion under the pleura (right) and another in a hilar lymph node (left)."},
     {"img": "asbestos", "ask": "What are the brown, beaded rods in this lung?", "name": "Asbestos bodies", "also": ["asbestos body", "ferruginous bodies", "ferruginous body"], "note": "Asbestos fibres coated in iron and protein. They look like brown, beaded rods."},
     {"img": "mesothelioma", "note": "The tumour grows along the pleura at the top, with lung below."},
-    {"img": "large-cell", "note": "Large cells with plenty of cytoplasm, and no glands, keratin or neuroendocrine features."}
+    {"img": "large-cell", "note": "Large cells with plenty of cytoplasm, and no glands, keratin or neuroendocrine features."},
+    {"img": "alveolar-duct", "note": "The pointer sits in an alveolar duct. It has almost no wall of its own, only openings into alveoli."}
   ],
 
   questions: [
@@ -225,6 +227,10 @@ HISTO.add({
     {"a":{"img":"lepidic","name":"Lepidic adenocarcinoma","tell":"Tumour cells line alveolar walls that are still intact."},"b":{"img":"solid","name":"Solid adenocarcinoma","tell":"Sheets of cells with no glands or air spaces."},"key":"Lepidic growth keeps the shape of the lung. Solid growth destroys it."},
     {"a":{"img":"scc-pearl","name":"Squamous cell carcinoma","tell":"Keratin pearls and nests of pink cells."},"b":{"img":"adeno","name":"Adenocarcinoma","tell":"Glands with open centres."},"key":"Keratin means squamous. Glands mean adenocarcinoma."},
     {"a":{"img":"sclc","name":"Small cell carcinoma","tell":"Small, dark cells with hardly any cytoplasm, pressed together."},"b":{"img":"large-cell","name":"Large cell carcinoma","tell":"Big cells with plenty of cytoplasm and clear nucleoli."},"key":"Look at the cytoplasm and nucleoli. Small cell carcinoma has almost no cytoplasm and no clear nucleoli."},
-    {"a":{"img":"emphysema","name":"Emphysema","tell":"Large air spaces with thin, broken walls."},"b":{"img":"honeycomb","name":"Honeycomb change","tell":"Cysts with thick, scarred walls."},"key":"Look at the walls: thin and broken is emphysema, thick and fibrous is honeycomb change."}
+    {"a":{"img":"emphysema","name":"Emphysema","tell":"Large air spaces with thin, broken walls."},"b":{"img":"honeycomb","name":"Honeycomb change","tell":"Cysts with thick, scarred walls."},"key":"Look at the walls: thin and broken is emphysema, thick and fibrous is honeycomb change."},
+    {"a":{"img":"trachea","name":"Trachea","tell":"One C-shaped ring of cartilage with a muscle strip across the gap.","ask":"the trachea"},"b":{"img":"bronchi","name":"Bronchus","tell":"Separate cartilage plates, with lung tissue around it.","ask":"a bronchus"},"key":"A single C-shaped ring is trachea. Broken plates of cartilage inside the lung mean bronchus."},
+    {"a":{"img":"mesothelioma","name":"Mesothelioma","tell":"Tumour spreads as a thick sheet over the surface of the lung.","ask":"a mesothelioma"},"b":{"img":"adeno","name":"Adenocarcinoma","tell":"Glands with open centres, set in fibrous tissue."},"key":"Mesothelioma grows along the pleura. Adenocarcinoma forms glands. The two can look alike, so special stains are used to confirm."},
+    {"a":{"img":"bronchiole-artery","name":"Bronchiole","tell":"Tall epithelium lines the lumen, with alveoli attached around the outside.","ask":"a bronchiole","at":[{"e":[227,300,122,138]}],"cover":[[164,314,112,32],[530,252,90,32]]},"b":{"img":"bronchiole-artery","name":"Small artery","tell":"A thin, flat lining and a thick wall of muscle and connective tissue.","ask":"a small artery","at":[{"e":[568,270,154,188]}],"cover":[[164,314,112,32],[530,252,90,32]]},"key":"Look at the lining: tall cells mean airway, flat endothelium means vessel. They run side by side."},
+    {"a":{"img":"resp-bronchiole","name":"Respiratory bronchiole","tell":"It still has stretches of wall between the openings.","ask":"a respiratory bronchiole","cover":[[135,428,66,44],[508,428,64,44]]},"b":{"img":"alveolar-duct","name":"Alveolar duct","tell":"The pointer is in a space lined only by openings into alveoli.","ask":"an alveolar duct"},"key":"Some wall left means respiratory bronchiole. Nothing but alveolar openings means alveolar duct."}
   ]
 });

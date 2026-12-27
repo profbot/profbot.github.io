@@ -41,7 +41,9 @@ HISTO.add({
     "bladder": {"w": 612, "h": 389, "title": "Bladder wall"},
     "urothelium": {"w": 522, "h": 442, "title": "Urothelium"},
     "cortex-medulla": {"w": 900, "h": 289, "title": "Cortex and medulla"},
-    "medulla-ducts": {"w": 482, "h": 361, "title": "Medulla, tubules in cross-section"}
+    "medulla-ducts": {"w": 482, "h": 361, "title": "Medulla, tubules in cross-section"},
+    "chronic-pyelonephritis": {"w": 820, "h": 760, "title": "Chronic pyelonephritis", "page": "https://commons.wikimedia.org/wiki/File:Chronic_pyelonephritis_slide.jpg", "by": "علاء", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"},
+    "chromophobe": {"w": 1280, "h": 853, "title": "Chromophobe renal cell carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Chromophobe_renal_cell_carcinoma_--_high_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"}
   },
 
   cards: [
@@ -117,7 +119,9 @@ HISTO.add({
     {"img": "medulla-ducts", "box": [[35, 0, 70, 34], [212, 79, 70, 35]], "name": "Collecting duct", "also": ["collecting ducts", "collecting tubule"], "note": "Wide lumen, with tall pale cells and clear borders between them."},
     {"img": "medulla-ducts", "box": [[181, 27, 30, 31], [402, 207, 28, 33]], "name": "Thin limb of the loop of Henle", "also": ["thin limb", "thin limbs", "thin loop of henle", "loop of henle thin limb", "thin segment"], "note": "Very flat cells whose nuclei bulge into the lumen."},
     {"img": "ureter", "at": [{"l": [[83, 378], [138, 421], [200, 437], [268, 417], [318, 373]], "width": 52}], "name": "Muscularis", "also": ["muscularis propria", "smooth muscle", "muscle layer", "muscle"], "note": "Thick smooth muscle that moves urine by peristalsis."},
-    {"img": "cortex-medulla", "at": [{"e": [340, 127, 50, 46, 0]}], "name": "Renal corpuscle", "also": ["glomerulus", "renal corpuscles", "glomeruli", "malpighian corpuscle"], "note": "Only found in the cortex, so it tells you which region you are in."}
+    {"img": "cortex-medulla", "at": [{"e": [340, 127, 50, 46, 0]}], "name": "Renal corpuscle", "also": ["glomerulus", "renal corpuscles", "glomeruli", "malpighian corpuscle"], "note": "Only found in the cortex, so it tells you which region you are in."},
+    {"img": "chronic-pyelonephritis", "note": "Scarring, solid pink glomeruli and scattered lymphocytes."},
+    {"img": "chromophobe", "note": "Pale cells with thick borders like plant cells, and a clear halo around wrinkled nuclei."}
   ],
 
   questions: [
@@ -201,6 +205,9 @@ HISTO.add({
     {"a":{"img":"crescent","name":"Crescentic glomerulonephritis","tell":"Cells fill Bowman's space and squash the tuft."},"b":{"img":"fsgs","name":"Focal segmental glomerulosclerosis","tell":"Part of the tuft is solid and pink. Bowman's space is mostly open."},"key":"Ask where the problem is: in Bowman's space for a crescent, inside the tuft for FSGS."},
     {"a":{"img":"fsgs","name":"Focal segmental glomerulosclerosis","tell":"One solid segment, with the rest close to normal."},"b":{"img":"diabetic-nodules","name":"Diabetic nephropathy","tell":"Round pink nodules in the mesangium (Kimmelstiel-Wilson nodules)."},"key":"Round nodules inside the tuft point to diabetes."},
     {"a":{"img":"casts","name":"Red cell cast","tell":"Packed with red cells. Glomerulonephritis.","ask":"a red cell cast","mark":"Red cell cast"},"b":{"img":"casts","name":"White cell cast","tell":"Separate round white cells. Pyelonephritis.","ask":"a white cell cast","mark":"White cell cast"},"key":"Red cells suggest a problem in the glomerulus. White cells suggest infection or inflammation of the kidney."},
-    {"a":{"img":"polycystic","name":"Adult polycystic kidney disease (dominant)","tell":"Round cysts of different sizes."},"b":{"img":"arpkd","name":"Infantile polycystic kidney disease (recessive)","tell":"Long, slit-like spaces running out to the surface.","sys":"perinatal"},"key":"Round cysts of all sizes are dominant. Long, radiating channels are recessive."}
+    {"a":{"img":"polycystic","name":"Adult polycystic kidney disease (dominant)","tell":"Round cysts of different sizes."},"b":{"img":"arpkd","name":"Infantile polycystic kidney disease (recessive)","tell":"Long, slit-like spaces running out to the surface.","sys":"perinatal"},"key":"Round cysts of all sizes are dominant. Long, radiating channels are recessive."},
+    {"a":{"img":"ureter","name":"Ureter","tell":"A small star-shaped lumen with a ring of muscle around it.","ask":"a ureter"},"b":{"img":"bladder","name":"Bladder","tell":"Thick, loosely arranged muscle bundles running in every direction.","ask":"the bladder"},"key":"Both are lined by urothelium. A small, star-shaped lumen means ureter. Thick muscle in messy bundles means bladder."},
+    {"a":{"img":"pyelonephritis","name":"Acute pyelonephritis","tell":"Tubules and the tissue around them are packed with neutrophils."},"b":{"img":"chronic-pyelonephritis","name":"Chronic pyelonephritis","tell":"Scarring, solid pink glomeruli and scattered lymphocytes."},"key":"Neutrophils mean acute. Scars, lost glomeruli and lymphocytes mean chronic."},
+    {"a":{"img":"clear-cell","name":"Clear cell carcinoma","tell":"Empty-looking cells with small, round, dark nuclei and thin borders.","ask":"a clear cell carcinoma"},"b":{"img":"chromophobe","name":"Chromophobe carcinoma","tell":"Thick cell borders, wrinkled nuclei and a clear halo around each nucleus.","ask":"a chromophobe carcinoma"},"key":"Halos and thick, plant-like borders mean chromophobe. Clear cell carcinoma is more common and more likely to spread."}
   ]
 });

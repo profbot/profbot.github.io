@@ -77,6 +77,7 @@ HISTO.add({
   pairs: [
     {"a":{"img":"oedema","name":"Pulmonary oedema","tell":"Smooth pink fluid in the alveoli, with hardly any cells."},"b":{"img":"pneumonia","name":"Bacterial pneumonia","tell":"Alveoli packed with inflammatory cells."},"key":"Look inside the alveoli: smooth pink fluid is oedema, cells mean pneumonia."},
     {"a":{"img":"rsv","name":"Viral pneumonia","tell":"Giant cells, with inflammation mostly in the alveolar walls."},"b":{"img":"pneumonia-high","name":"Bacterial pneumonia","tell":"Alveoli full of neutrophils."},"key":"Neutrophils in the air spaces suggest bacteria. Giant cells suggest RSV."},
-    {"a":{"img":"normal-lung","name":"Normal infant lung","tell":"Thin walls and open air spaces.","ask":"a normal infant lung"},"b":{"img":"rds","name":"Respiratory distress syndrome","tell":"Collapsed alveoli and thick pink hyaline membranes."},"key":"Smooth pink membranes lining the air spaces mean respiratory distress syndrome."}
+    {"a":{"img":"normal-lung","name":"Normal infant lung","tell":"Thin walls and open air spaces.","ask":"a normal infant lung"},"b":{"img":"rds","name":"Respiratory distress syndrome","tell":"Collapsed alveoli and thick pink hyaline membranes."},"key":"Smooth pink membranes lining the air spaces mean respiratory distress syndrome."},
+    {"a":{"img":"rds","name":"Respiratory distress syndrome","tell":"Thick, bright pink membranes line the air spaces, and many alveoli have collapsed."},"b":{"img":"oedema","name":"Pulmonary oedema","tell":"Pale, smooth fluid fills the air spaces."},"key":"Bright pink lining the walls is hyaline membrane. Pale pink filling the space is fluid."}
   ]
 });

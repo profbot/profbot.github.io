@@ -1,6 +1,6 @@
 HISTO.add({
   id: "female-reproductive",
-  credit: "Images are from lecture slides and textbooks and belong to their owners.",
+  credit: "Pictures with a credit below them are used under the licence shown. The rest are from lecture slides and textbooks and belong to their owners.",
 
   images: {
     "atresia": {"w": 1000, "h": 1396, "title": "Atretic follicles"},
@@ -36,7 +36,8 @@ HISTO.add({
     "cin": {"w": 1000, "h": 797, "title": "Cervical intraepithelial neoplasia"},
     "cin-2": {"w": 1000, "h": 356, "title": "CIN, side by side"},
     "syphilis": {"w": 701, "h": 625, "title": "Syphilis, dark field microscopy"},
-    "gestational": {"w": 1280, "h": 814, "title": "Gestational choriocarcinoma"}
+    "gestational": {"w": 1280, "h": 814, "title": "Gestational choriocarcinoma"},
+    "mole": {"w": 700, "h": 527, "title": "Complete hydatidiform mole", "page": "https://commons.wikimedia.org/wiki/File:Hydatidiform_mole_(1)_complete_type.jpg", "by": "KGH", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"}
   },
 
   cards: [
@@ -92,7 +93,8 @@ HISTO.add({
     {"img": "cin-2", "box": [[585, 301, 60, 21]], "name": "CIN 2", "also": ["cin ii", "cin2"], "note": "Lower two thirds.", "ask": "Which grade is the highlighted panel?"},
     {"img": "cin-2", "box": [[820, 301, 65, 21]], "name": "CIN 3", "also": ["cin iii", "cin3"], "note": "Upper third.", "ask": "Which grade is the highlighted panel?"},
     {"img": "syphilis", "note": "Thin, tightly coiled spirochaetes glow against a dark background."},
-    {"img": "gestational", "note": "Sheets of abnormal trophoblast with bleeding, and no chorionic villi."}
+    {"img": "gestational", "note": "Sheets of abnormal trophoblast with bleeding, and no chorionic villi."},
+    {"img": "mole", "note": "Very large, swollen villi with trophoblast growing around the edge."}
   ],
 
   questions: [
@@ -151,6 +153,10 @@ HISTO.add({
     {"a":{"img":"endometrioid","name":"Endometrioid tumour","tell":"Tube-shaped glands that look like endometrium.","ask":"an endometrioid tumour"},"b":{"img":"mucinous","name":"Mucinous tumour","tell":"Pale, mucin-filled cells lining folded glands.","ask":"a mucinous tumour"},"key":"Endometrioid tumours look like endometrium, with darker cells and little mucin."},
     {"a":{"img":"fibro-intra","name":"Intracanalicular fibroadenoma","tell":"Growing stroma squeezes the ducts into long, thin slits.","ask":"an intracanalicular fibroadenoma"},"b":{"img":"fibro-peri","name":"Pericanalicular fibroadenoma","tell":"Stroma grows around the ducts, which stay round and open.","ask":"a pericanalicular fibroadenoma"},"key":"Look at the ducts: squashed slits are intracanalicular, open circles are pericanalicular. Both are benign."},
     {"a":{"img":"dysgerminoma","name":"Dysgerminoma","tell":"Large, clear cells with central nuclei, and lymphocytes between the groups.","ask":"a dysgerminoma"},"b":{"img":"granulosa","name":"Granulosa cell tumour","tell":"Small, dark cells around little spaces (Call-Exner bodies).","ask":"a granulosa cell tumour"},"key":"Big clear cells with lymphocytes is dysgerminoma. Small cells with Call-Exner bodies is granulosa."},
-    {"a":{"img":"cin","name":"CIN 1","tell":"Abnormal cells only in the bottom third.","mark":"CIN 1"},"b":{"img":"cin","name":"CIN 3","tell":"Abnormal cells through almost the full thickness.","mark":"CIN 3"},"key":"Ask how high the dark, crowded cells reach: the bottom third is CIN 1, more than two thirds is CIN 3."}
+    {"a":{"img":"cin","name":"CIN 1","tell":"Abnormal cells only in the bottom third.","mark":"CIN 1"},"b":{"img":"cin","name":"CIN 3","tell":"Abnormal cells through almost the full thickness.","mark":"CIN 3"},"key":"Ask how high the dark, crowded cells reach: the bottom third is CIN 1, more than two thirds is CIN 3."},
+    {"a":{"img":"thecoma","name":"Thecoma-fibroma","tell":"Spindle-shaped cells in sheets, with no spaces.","ask":"a thecoma-fibroma"},"b":{"img":"granulosa","name":"Granulosa cell tumour","tell":"Round, dark cells around small spaces (Call-Exner bodies).","ask":"a granulosa cell tumour"},"key":"Call-Exner bodies point to a granulosa cell tumour. Both can make oestrogen."},
+    {"a":{"img":"serous","name":"Serous carcinoma","tell":"Papillae, with dark round psammoma bodies.","ask":"a serous carcinoma"},"b":{"img":"endometrioid","name":"Endometrioid tumour","tell":"Tube-shaped glands that look like endometrium, with no psammoma bodies.","ask":"an endometrioid tumour"},"key":"Papillae with psammoma bodies suggest serous. Glands like endometrium suggest endometrioid."},
+    {"a":{"img":"uterus","name":"Proliferative endometrium","tell":"Thinner, with straight, narrow glands.","at":[{"p":[[3,118],[3,106],[11,98],[23,98],[278,98],[290,98],[298,106],[298,118],[298,635],[298,647],[290,655],[278,655],[23,655],[11,655],[3,647],[3,635]]},{"p":[[3,710],[3,698],[11,690],[23,690],[278,690],[290,690],[298,698],[298,710],[298,972],[298,984],[290,992],[278,992],[23,992],[11,992],[3,984],[3,972]]}]},"b":{"img":"uterus","name":"Secretory endometrium","tell":"Thick, with wide, coiled, saw-toothed glands.","at":[{"p":[[320,118],[320,106],[328,98],[340,98],[606,98],[618,98],[626,106],[626,118],[626,635],[626,647],[618,655],[606,655],[340,655],[328,655],[320,647],[320,635]]},{"p":[[320,710],[320,698],[328,690],[340,690],[606,690],[618,690],[626,698],[626,710],[626,972],[626,984],[618,992],[606,992],[340,992],[328,992],[320,984],[320,972]]}]},"key":"Straight glands are proliferative, driven by oestrogen. Coiled, saw-toothed glands are secretory, driven by progesterone."},
+    {"a":{"img":"mole","name":"Complete hydatidiform mole","tell":"Huge, swollen villi with empty centres.","ask":"a complete hydatidiform mole"},"b":{"img":"gestational","name":"Choriocarcinoma","tell":"Sheets of trophoblast and blood, with no villi.","ask":"a choriocarcinoma"},"key":"Look for villi. A mole has swollen villi, and choriocarcinoma has none."}
   ]
 });

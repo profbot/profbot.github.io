@@ -4,7 +4,7 @@ Histology practice by system. Each system has questions, a naming quiz, structur
 
 ## Before you make it public
 
-Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (renal, respiratory, cardiovascular and haematology). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
+Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (every system except perinatal has some). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
 
 To publish only some systems, delete the other lines from `systems/registry.js` **and** delete their folders. A folder left in a public repository can still be seen.
 
@@ -29,7 +29,7 @@ To use it on your own computer, open `index.html`.
 Both are optional lists in `module.js`:
 
 - `finds`: `img`, `name`, `ask`, `note` and `spots`, which must mark **every** place on the slide that is right. Use `maybe` for places that are too unclear to count either way.
-- `pairs`: two sides, `a` and `b`, each with `img`, `name` and `tell`, plus a `key` that says how to separate them. A side can also have `ask` (the name with "a" or "the", for the question), `mark` (the name of a label to highlight), `cover` (boxes over printed text) and `sys` (when the picture is in another system).
+- `pairs`: two sides, `a` and `b`, each with `img`, `name` and `tell`, plus a `key` that says how to separate them. A side can also have `ask` (the name with "a" or "the", for the question), `mark` (the name of a label to highlight) or `at` (shapes to highlight), `cover` (boxes over printed text) and `sys` (when the picture is in another system).
 
 Shapes are in image pixels: `{"e": [cx, cy, rx, ry, angle]}`, `{"p": [[x, y], ...]}` for an area, or `{"l": [[x, y], ...], "width": n}` for a line.
 
@@ -96,5 +96,23 @@ Haematology images, all resized:
 - Burkitt lymphoma: [Ed Uthman](https://commons.wikimedia.org/wiki/File:Burkitt_lymphoma,_H%26E.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - Follicular lymphoma: [Nephron](https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_very_low_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Multiple myeloma, bone marrow film: [Osaro Erhabor](https://commons.wikimedia.org/wiki/File:Plasma_Cells_in_Multiple_Myeloma_patient.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+
+Images added for the look-alikes, all resized:
+
+- Chronic pyelonephritis: [علاء](https://commons.wikimedia.org/wiki/File:Chronic_pyelonephritis_slide.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Chromophobe renal cell carcinoma: [Nephron](https://commons.wikimedia.org/wiki/File:Chromophobe_renal_cell_carcinoma_--_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Papillary thyroid carcinoma: [Nephron](https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_tall_cell_var_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Follicular thyroid carcinoma: [Nephron](https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_--_intermed_mag.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped
+- Adrenal gland, zones: [Jpogi](https://commons.wikimedia.org/wiki/File:Adrenal_gland_(zona_glomerulosa).JPG), public domain
+- Adrenal cortical adenoma, microscopy: [S. Gupta, J. Melendez, A. Khanna](https://commons.wikimedia.org/wiki/File:Adrenocortical_adenoma_with_focal_necrosis.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), cropped
+- Iron overload, Perls stain: [Nephron](https://commons.wikimedia.org/wiki/File:Hemosiderosis_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Complete hydatidiform mole: [KGH](https://commons.wikimedia.org/wiki/File:Hydatidiform_mole_(1)_complete_type.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Embryonal carcinoma: [Nephron](https://commons.wikimedia.org/wiki/File:Embryonal_carcinoma_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- Seminal vesicle: [Nephron](https://commons.wikimedia.org/wiki/File:Seminal_vesicle_low_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Epididymis: [Netha Hussain](https://commons.wikimedia.org/wiki/File:Epididymis_histology.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Vas deferens: [Netha Hussain](https://commons.wikimedia.org/wiki/File:Vas_deferens_Histology.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
+- Alveolar duct: [Jpogi](https://commons.wikimedia.org/wiki/File:Alveolar_duct2.JPG), public domain
+- Thalassaemia, blood film: [SpicyMilkBoy](https://commons.wikimedia.org/wiki/File:Hemoglobin_H_disease.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- Reactive lymph node follicle: [Patho](https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_HE.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
 
 Font: Courier Prime Sans, SIL Open Font License (`assets/fonts/LICENSE.md`).

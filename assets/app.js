@@ -34,7 +34,7 @@ var HISTO = (function () {
     if (item && item.img) new Image().src = src(sys.id, item.img);
     if (item && item.a) [item.a, item.b].forEach(function (d) { new Image().src = src(d.sys || sys.id, d.img); });
   }
-  function lower(t) { return /^([A-Z]{2}|Burkitt|Purkinje|Toxoplasma|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function lower(t) { return /^([A-Z]{2}|Burkitt|Purkinje|Toxoplasma|Heinz|Perls|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
 
   /* ---------- saved progress ---------- */
   // Kept in this browser only. If storage is blocked, it lasts until the page closes.
@@ -516,7 +516,7 @@ var HISTO = (function () {
     var q = x.it, flip = past ? past.a.flip : Math.random() < .5, want = past ? past.a.want : Math.random() < .5 ? 0 : 1, done = false;
     var both = flip ? [q.b, q.a] : [q.a, q.b], after = h("div", { "class": "side", "aria-live": "polite" }), row = h("div", { "class": "row" }, to.back);
     var views = both.map(function (d, n) {
-      var sys = loaded[d.sys || x.sys.id], v = viewer(sys, d.img, "Picture " + "AB"[n], 46), on = d.mark && sys.cards.filter(function (c) { return c.img === d.img && c.name === d.mark; })[0];
+      var sys = loaded[d.sys || x.sys.id], v = viewer(sys, d.img, "Picture " + "AB"[n], 46), on = d.at ? d : d.mark && sys.cards.filter(function (c) { return c.img === d.img && c.name === d.mark; })[0];
       if (on) v.show([on], on, false);
       v.hide(d.cover);
       return v;

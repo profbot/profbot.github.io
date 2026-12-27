@@ -1,6 +1,6 @@
 HISTO.add({
   id: "male-reproductive",
-  credit: "Images are from lecture slides and textbooks and belong to their owners.",
+  credit: "Pictures with a credit below them are used under the licence shown. The rest are from lecture slides and textbooks and belong to their owners.",
 
   images: {
     "corpora": {"w": 1000, "h": 900, "title": "Prostate, corpora amylacea"},
@@ -21,7 +21,11 @@ HISTO.add({
     "choriocarcinoma": {"w": 766, "h": 582, "title": "Choriocarcinoma"},
     "teratoma": {"w": 675, "h": 497, "title": "Teratoma"},
     "prostate-glands": {"w": 1280, "h": 793, "title": "Prostate, benign and malignant glands"},
-    "gonorrhoea": {"w": 701, "h": 440, "title": "Gonorrhoea, Gram stain"}
+    "gonorrhoea": {"w": 701, "h": 440, "title": "Gonorrhoea, Gram stain"},
+    "embryonal": {"w": 1280, "h": 853, "title": "Embryonal carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Embryonal_carcinoma_high_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"},
+    "seminal-vesicle": {"w": 1092, "h": 1280, "title": "Seminal vesicle", "page": "https://commons.wikimedia.org/wiki/File:Seminal_vesicle_low_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"},
+    "epididymis": {"w": 640, "h": 620, "title": "Epididymis", "page": "https://commons.wikimedia.org/wiki/File:Epididymis_histology.jpg", "by": "Netha Hussain", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"},
+    "vas-deferens": {"w": 640, "h": 800, "title": "Vas deferens", "page": "https://commons.wikimedia.org/wiki/File:Vas_deferens_Histology.jpg", "by": "Netha Hussain", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"}
   },
 
   cards: [
@@ -64,7 +68,11 @@ HISTO.add({
     {"img": "teratoma", "box": [[542, 388, 105, 30]], "name": "Hair follicles", "also": ["hair follicle"], "note": "From ectoderm."},
     {"img": "prostate-glands", "box": [[938, 272, 309, 174]], "name": "Benign gland", "also": ["benign", "normal gland", "benign glands", "normal glands"], "note": "Two cell layers, including a basal layer, and small nucleoli."},
     {"img": "prostate-glands", "box": [[137, 586, 245, 150]], "name": "Malignant gland", "also": ["malignant", "malignant glands", "adenocarcinoma", "prostate adenocarcinoma", "cancer", "prostate cancer"], "note": "Small and crowded, with one cell layer and large nucleoli. The basal layer is lost."},
-    {"img": "gonorrhoea", "note": "Pink (Gram-negative) pairs of cocci sit inside neutrophils, shown by the arrows."}
+    {"img": "gonorrhoea", "note": "Pink (Gram-negative) pairs of cocci sit inside neutrophils, shown by the arrows."},
+    {"img": "embryonal", "note": "Sheets of large, crowded, ugly cells with big nucleoli and an area of necrosis."},
+    {"img": "seminal-vesicle", "note": "One large lumen with a very folded, honeycomb-like lining."},
+    {"img": "epididymis", "note": "One long coiled tube, cut across many times."},
+    {"img": "vas-deferens", "note": "A small, folded lumen in a very thick wall of smooth muscle."}
   ],
 
   questions: [
@@ -107,6 +115,9 @@ HISTO.add({
   pairs: [
     {"a":{"img":"prostate-glands","name":"Benign gland","tell":"Large, with a folded lining two cells thick.","ask":"a benign gland","mark":"Benign gland"},"b":{"img":"prostate-glands","name":"Malignant gland","tell":"Small, crowded glands with one layer of cells.","ask":"a malignant gland","mark":"Malignant gland"},"key":"Look for the outer layer of basal cells. Cancer loses it."},
     {"a":{"img":"gleason-4","name":"Gleason pattern 4","tell":"Fused or badly formed glands, but you can still see glands."},"b":{"img":"gleason-5","name":"Gleason pattern 5","tell":"Sheets and single cells, with almost no glands."},"key":"If you can still find glands it is pattern 4. If there are none it is pattern 5."},
-    {"a":{"img":"seminoma","name":"Seminoma","tell":"Large, clear cells with central nuclei, and lymphocytes nearby.","ask":"a seminoma"},"b":{"img":"choriocarcinoma","name":"Choriocarcinoma","tell":"Bleeding, with dark cells of very different sizes and giant cells.","ask":"a choriocarcinoma"},"key":"Even, clear cells suggest seminoma. Blood and giant cells suggest choriocarcinoma, which raises hCG."}
+    {"a":{"img":"seminoma","name":"Seminoma","tell":"Large, clear cells with central nuclei, and lymphocytes nearby.","ask":"a seminoma"},"b":{"img":"choriocarcinoma","name":"Choriocarcinoma","tell":"Bleeding, with dark cells of very different sizes and giant cells.","ask":"a choriocarcinoma"},"key":"Even, clear cells suggest seminoma. Blood and giant cells suggest choriocarcinoma, which raises hCG."},
+    {"a":{"img":"seminoma","name":"Seminoma","tell":"Even, clear cells in sheets, with lymphocytes between them.","ask":"a seminoma"},"b":{"img":"embryonal","name":"Embryonal carcinoma","tell":"Crowded, ugly cells of different sizes, with necrosis.","ask":"an embryonal carcinoma"},"key":"Neat, clear cells are seminoma. Messy, crowded cells with necrosis are embryonal carcinoma, which is more aggressive."},
+    {"a":{"img":"epididymis","name":"Epididymis","tell":"Many round and oval cuts through one coiled tube, with thin walls.","ask":"the epididymis"},"b":{"img":"vas-deferens","name":"Vas deferens","tell":"One small lumen in a very thick wall of muscle.","ask":"the vas deferens"},"key":"Many thin-walled cuts mean epididymis. One lumen in a thick muscle wall means vas deferens."},
+    {"a":{"img":"seminal-vesicle","name":"Seminal vesicle","tell":"One large space with a very folded, honeycomb-like lining.","ask":"a seminal vesicle"},"b":{"img":"corpora","name":"Prostate","tell":"Separate glands in thick muscle, with round pink corpora amylacea (arrows).","ask":"the prostate"},"key":"Corpora amylacea mean prostate. A honeycomb of thin folds around one lumen means seminal vesicle."}
   ]
 });

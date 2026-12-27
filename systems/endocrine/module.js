@@ -1,6 +1,6 @@
 HISTO.add({
   id: "endocrine",
-  credit: "Images are from lecture slides and textbooks and belong to their owners.",
+  credit: "Pictures with a credit below them are used under the licence shown. The rest are from lecture slides and textbooks and belong to their owners.",
 
   images: {
     "pituitary": {"w": 746, "h": 593, "title": "Normal anterior pituitary"},
@@ -39,7 +39,11 @@ HISTO.add({
     "adrenal-tumours": {"w": 900, "h": 285, "title": "Adrenal adenoma and carcinoma"},
     "parathyroid-thyroid": {"w": 734, "h": 488, "title": "Parathyroid beside thyroid"},
     "chief-oxyphil": {"w": 742, "h": 558, "title": "Chief and oxyphil cells"},
-    "graves-follicle": {"w": 1024, "h": 768, "title": "Graves disease, follicle"}
+    "graves-follicle": {"w": 1024, "h": 768, "title": "Graves disease, follicle"},
+    "papillary-thyroid": {"w": 1280, "h": 853, "title": "Papillary thyroid carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Papillary_thyroid_carcinoma_tall_cell_var_high_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"},
+    "follicular-thyroid": {"w": 1280, "h": 1000, "title": "Follicular thyroid carcinoma", "page": "https://commons.wikimedia.org/wiki/File:Follicular_thyroid_carcinoma_--_intermed_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 4.0", "terms": "https://creativecommons.org/licenses/by-sa/4.0/", "cropped": "cropped"},
+    "adrenal-zones": {"w": 1280, "h": 960, "title": "Adrenal gland, zones", "page": "https://commons.wikimedia.org/wiki/File:Adrenal_gland_(zona_glomerulosa).JPG", "by": "Jpogi", "licence": "public domain", "terms": "https://commons.wikimedia.org/wiki/File:Adrenal_gland_(zona_glomerulosa).JPG"},
+    "cortical-adenoma": {"w": 900, "h": 960, "title": "Adrenal cortical adenoma, microscopy", "page": "https://commons.wikimedia.org/wiki/File:Adrenocortical_adenoma_with_focal_necrosis.jpg", "by": "S. Gupta, J. Melendez, A. Khanna", "licence": "CC BY 4.0", "terms": "https://creativecommons.org/licenses/by/4.0/", "cropped": "cropped"}
   },
 
   cards: [
@@ -101,7 +105,11 @@ HISTO.add({
     {"img": "chief-oxyphil", "box": [[431, 151, 128, 46]], "name": "Oxyphil cells", "also": ["oxyphil cell", "oxyphils"], "note": "Larger and pinker, because they are packed with mitochondria."},
     {"img": "parathyroid-thyroid", "at": [{"e": [232, 268, 92, 178, 24]}], "ask": "Which gland is highlighted?", "name": "Parathyroid", "also": ["parathyroid gland"], "note": "Densely packed small cells, with no colloid."},
     {"img": "parathyroid-thyroid", "at": [{"e": [585, 235, 135, 165, 0]}], "ask": "Which gland is highlighted?", "name": "Thyroid", "also": ["thyroid gland"], "note": "Follicles filled with pink colloid."},
-    {"img": "graves-follicle", "note": "Tall, crowded follicle cells with pale bubbles at the edge of the colloid. Lymphocytes have gathered below."}
+    {"img": "graves-follicle", "note": "Tall, crowded follicle cells with pale bubbles at the edge of the colloid. Lymphocytes have gathered below."},
+    {"img": "papillary-thyroid", "note": "Tall cell variant. Crowded, pale, overlapping nuclei on thin strips of tissue."},
+    {"img": "follicular-thyroid", "note": "Small, crowded follicles next to a fibrous capsule (top left)."},
+    {"img": "adrenal-zones", "note": "From the top: capsule, zona glomerulosa, zona fasciculata, zona reticularis, then the medulla with its large vein. The black bar is a pointer in the eyepiece."},
+    {"img": "cortical-adenoma", "note": "Large, pale cells full of fat droplets."}
   ],
 
   questions: [
@@ -159,6 +167,10 @@ HISTO.add({
     {"a":{"img":"pancreas","name":"Islet of Langerhans","tell":"A pale, round cluster of small cells.","ask":"an islet of Langerhans","mark":"Islet of Langerhans"},"b":{"img":"pancreas","name":"Exocrine acini","tell":"Darker cells in small rosettes. They make up most of the pancreas.","mark":"Exocrine acini"},"key":"The pale island is endocrine. The dark background is exocrine."},
     {"a":{"img":"alpha","name":"Glucagon stain","tell":"Positive cells sit around the edge of the islet.","ask":"a glucagon stain"},"b":{"img":"beta","name":"Insulin stain","tell":"Positive cells fill most of the islet.","ask":"an insulin stain"},"key":"Beta cells (insulin) are the majority and sit centrally. Alpha cells (glucagon) sit around the edge."},
     {"a":{"img":"insulitis","name":"Insulitis","tell":"Lymphocytes in and around the islet. Seen in type 1 diabetes."},"b":{"img":"amyloid","name":"Islet amyloid","tell":"Smooth pink material replaces the islet cells. Seen in type 2 diabetes."},"key":"Lymphocytes suggest type 1 diabetes. Smooth pink amyloid suggests type 2."},
-    {"a":{"img":"chief-oxyphil","name":"Chief cells","tell":"Small cells with little cytoplasm. They make PTH.","mark":"Chief cells"},"b":{"img":"chief-oxyphil","name":"Oxyphil cells","tell":"Larger cells with plenty of pink cytoplasm.","mark":"Oxyphil cells"},"key":"Oxyphil cells are bigger and pinker, because they are full of mitochondria."}
+    {"a":{"img":"chief-oxyphil","name":"Chief cells","tell":"Small cells with little cytoplasm. They make PTH.","mark":"Chief cells"},"b":{"img":"chief-oxyphil","name":"Oxyphil cells","tell":"Larger cells with plenty of pink cytoplasm.","mark":"Oxyphil cells"},"key":"Oxyphil cells are bigger and pinker, because they are full of mitochondria."},
+    {"a":{"img":"pituitary","name":"Anterior pituitary","tell":"Nests of gland cells in pink, purple and pale colours.","ask":"the anterior pituitary"},"b":{"img":"pit-posterior","name":"Posterior pituitary","tell":"Pale, wavy nerve fibres with scattered small nuclei.","ask":"the posterior pituitary","cover":[[0,440,184,50]]},"key":"Coloured gland cells mean anterior. Pale nerve tissue means posterior."},
+    {"a":{"img":"papillary-thyroid","name":"Papillary thyroid carcinoma","tell":"Crowded, pale nuclei that overlap, on thin strips of tissue.","ask":"a papillary thyroid carcinoma"},"b":{"img":"follicular-thyroid","name":"Follicular thyroid carcinoma","tell":"Small follicles with colloid, and round, even nuclei.","ask":"a follicular thyroid carcinoma"},"key":"The nuclei decide: pale, overlapping and grooved means papillary. Follicular carcinoma is proved by invasion of the capsule or vessels."},
+    {"a":{"img":"adrenal-zones","name":"Zona glomerulosa","tell":"The thin layer just under the capsule, with cells in small round clumps.","ask":"the zona glomerulosa","at":[{"p":[[0,312],[300,288],[700,278],[1280,292],[1280,350],[700,338],[300,348],[0,372]]}]},"b":{"img":"adrenal-zones","name":"Zona fasciculata","tell":"The thickest layer, with cells in long straight columns.","ask":"the zona fasciculata","at":[{"p":[[0,440],[300,405],[700,395],[1280,405],[1280,580],[700,590],[300,600],[0,615]]}]},"key":"Clumps under the capsule make aldosterone. Straight columns below them make cortisol."},
+    {"a":{"img":"phaeo-2","name":"Phaeochromocytoma","tell":"Purple, grainy cells in nests, from the medulla.","ask":"a phaeochromocytoma"},"b":{"img":"cortical-adenoma","name":"Adrenal cortical adenoma","tell":"Pale cells full of fat droplets, from the cortex.","ask":"an adrenal cortical adenoma"},"key":"Cortical cells look pale because they store fat to make steroids. Medullary cells are darker and grainy."}
   ]
 });

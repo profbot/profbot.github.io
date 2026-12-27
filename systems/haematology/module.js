@@ -54,7 +54,9 @@ HISTO.add({
     "burkitt": {"w": 1024, "h": 768, "title": "Burkitt lymphoma", "page": "https://commons.wikimedia.org/wiki/File:Burkitt_lymphoma,_H%26E.jpg", "by": "Ed Uthman", "licence": "CC BY 2.0", "terms": "https://creativecommons.org/licenses/by/2.0/"},
     "follicular": {"w": 1280, "h": 853, "title": "Follicular lymphoma", "page": "https://commons.wikimedia.org/wiki/File:Follicular_lymphoma_--_very_low_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"},
     "myeloma": {"w": 1280, "h": 1024, "title": "Multiple myeloma, bone marrow film", "page": "https://commons.wikimedia.org/wiki/File:Plasma_Cells_in_Multiple_Myeloma_patient.jpg", "by": "Osaro Erhabor", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"},
-    "lymphoid-origins": {"w": 846, "h": 732, "title": "Where lymphoid cancers come from"}
+    "lymphoid-origins": {"w": 846, "h": 732, "title": "Where lymphoid cancers come from"},
+    "thalassaemia-film": {"w": 1280, "h": 1122, "title": "Thalassaemia, blood film", "page": "https://commons.wikimedia.org/wiki/File:Hemoglobin_H_disease.jpg", "by": "SpicyMilkBoy", "licence": "CC BY-SA 4.0", "terms": "https://creativecommons.org/licenses/by-sa/4.0/"},
+    "reactive-follicle": {"w": 1092, "h": 1280, "title": "Reactive lymph node follicle", "page": "https://commons.wikimedia.org/wiki/File:Follicular_lymphatic_hyperplasia,_HE.jpg", "by": "Patho", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/", "cropped": "cropped"}
   },
 
   cards: [
@@ -124,7 +126,9 @@ HISTO.add({
     {"img": "burkitt", "at": [{"e": [447, 232, 36, 40, 0]}, {"e": [180, 348, 40, 42, 0]}, {"e": [196, 640, 42, 42, 0]}], "ask": "Name the pale cells scattered through this lymphoma.", "name": "Macrophages", "also": ["macrophage", "tingible body macrophages", "tingible body macrophage"], "note": "Pale cells that clear dead tumour cells. They are the stars in the starry sky."},
     {"img": "follicular", "note": "Crowded follicles of similar size replace the normal structure of the node."},
     {"img": "myeloma", "at": [{"e": [932, 450, 58, 56, 0]}, {"e": [335, 536, 56, 56, 0]}], "ask": "Name the large cells with a nucleus to one side.", "name": "Plasma cells", "also": ["plasma cell", "myeloma cells", "myeloma cell"], "note": "The nucleus sits to one side, with plenty of blue cytoplasm."},
-    {"img": "lymphoid-origins", "note": "Each lymphoid cancer resembles a stage of normal B or T cell development."}
+    {"img": "lymphoid-origins", "note": "Each lymphoid cancer resembles a stage of normal B or T cell development."},
+    {"img": "thalassaemia-film", "note": "Haemoglobin H disease. Pale red cells, many of them target cells."},
+    {"img": "reactive-follicle", "note": "A pale germinal centre with a clear, dark ring of small lymphocytes around it."}
   ],
 
   questions: [
@@ -223,6 +227,12 @@ HISTO.add({
     {"a":{"img":"sickle","name":"Sickle cells","tell":"Curved cells with sharp, pointed ends."},"b":{"img":"elliptocytes","name":"Elliptocytes","tell":"Oval or pencil-shaped cells with rounded ends."},"key":"Look at the ends: pointed is sickle, rounded is elliptocyte."},
     {"a":{"img":"normal-film","name":"Normal red cells","tell":"A pale centre about a third of the width."},"b":{"img":"spherocytes","name":"Spherocytes","tell":"Many small, dense cells with no pale centre."},"key":"No pale centre means spherocyte."},
     {"a":{"img":"iron-deficiency","name":"Iron deficiency anaemia","tell":"Small, pale red cells with a wide pale centre."},"b":{"img":"megaloblastic","name":"Megaloblastic anaemia","tell":"Large, oval red cells and a hypersegmented neutrophil."},"key":"Small and pale suggests iron deficiency. Large and oval suggests vitamin B12 or folate deficiency."},
-    {"a":{"img":"schistocytes","name":"Schistocytes","tell":"Torn fragments: helmets and triangles."},"b":{"img":"spherocytes","name":"Spherocytes","tell":"Whole, round cells with no pale centre."},"key":"Fragments mean the cells were torn in the vessels. Spheres mean they lost membrane."}
+    {"a":{"img":"schistocytes","name":"Schistocytes","tell":"Torn fragments: helmets and triangles."},"b":{"img":"spherocytes","name":"Spherocytes","tell":"Whole, round cells with no pale centre."},"key":"Fragments mean the cells were torn in the vessels. Spheres mean they lost membrane."},
+    {"a":{"img":"lymph-node","name":"Lymph node","tell":"Cortex and capsule, with a pale sinus under the capsule.","ask":"a lymph node"},"b":{"img":"spleen","name":"Spleen","tell":"Dark white pulp with a small artery beside it, in a sea of red pulp.","ask":"the spleen"},"key":"Red pulp, and lymphoid tissue wrapped around an artery, mean spleen. A sinus under the capsule means lymph node."},
+    {"a":{"img":"rs-cell","name":"Reed-Sternberg cell","tell":"Two mirror-image nuclei, each with a large nucleolus.","ask":"a Reed-Sternberg cell","at":[{"e":[303,185,74,76]}]},"b":{"img":"marrow","name":"Megakaryocyte","tell":"One large, folded nucleus and plenty of pink cytoplasm.","ask":"a megakaryocyte","at":[{"e":[625,415,124,102,-12]}]},"key":"Look for big nucleoli and for the setting: lymph node for Reed-Sternberg cells, bone marrow for megakaryocytes."},
+    {"a":{"img":"myeloblasts","name":"Myeloblasts","tell":"More cytoplasm, sometimes with granules, and clear nucleoli."},"b":{"img":"all","name":"Lymphoblasts","tell":"Very little cytoplasm, no granules, and nucleoli that are hard to see."},"key":"Granules or Auer rods prove myeloid. Without them, looks are not enough, so flow cytometry decides."},
+    {"a":{"img":"lead","name":"Basophilic stippling","tell":"Many fine blue dots spread through the red cell.","mark":"Basophilic stippling"},"b":{"img":"heinz","name":"Heinz bodies","tell":"One or a few larger lumps near the edge of the cell.","mark":"Heinz bodies"},"key":"Fine dots all over are leftover RNA, as in lead poisoning. Lumps at the edge are damaged haemoglobin, as in G6PD deficiency."},
+    {"a":{"img":"iron-deficiency","name":"Iron deficiency anaemia","tell":"Pale cells of very different sizes, with some thin, pencil-shaped cells."},"b":{"img":"thalassaemia-film","name":"Thalassaemia","tell":"Pale cells with many target cells."},"key":"Both have small, pale red cells. Many target cells suggest thalassaemia. Check ferritin and haemoglobin electrophoresis to be sure."},
+    {"a":{"img":"reactive-follicle","name":"Reactive follicle","tell":"One pale germinal centre with a clear dark ring around it.","ask":"a reactive follicle"},"b":{"img":"follicular","name":"Follicular lymphoma","tell":"Many crowded follicles of similar size, with faint or missing rings."},"key":"Reactive follicles are spaced out, with clear rings. In lymphoma they are packed back to back. BCL2 is positive in the lymphoma."}
   ]
 });

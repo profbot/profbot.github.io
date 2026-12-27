@@ -1,6 +1,6 @@
 HISTO.add({
   id: "liver",
-  credit: "Images are from lecture slides and textbooks and belong to their owners.",
+  credit: "Pictures with a credit below them are used under the licence shown. The rest are from lecture slides and textbooks and belong to their owners.",
 
   images: {
     "reticulin": {"w": 746, "h": 737, "title": "Normal liver, reticulin"},
@@ -43,7 +43,8 @@ HISTO.add({
     "necrosis": {"w": 895, "h": 1017, "title": "Patterns of necrosis"},
     "cirrhosis": {"w": 970, "h": 600, "title": "Cirrhosis, whole section"},
     "metastasis": {"w": 734, "h": 631, "title": "Metastasis from the colon"},
-    "adenoma": {"w": 466, "h": 312, "title": "Hepatocellular adenoma, gross"}
+    "adenoma": {"w": 466, "h": 312, "title": "Hepatocellular adenoma, gross"},
+    "iron": {"w": 1280, "h": 1135, "title": "Iron overload, Perls stain", "page": "https://commons.wikimedia.org/wiki/File:Hemosiderosis_high_mag.jpg", "by": "Nephron", "licence": "CC BY-SA 3.0", "terms": "https://creativecommons.org/licenses/by-sa/3.0/"}
   },
 
   cards: [
@@ -123,7 +124,8 @@ HISTO.add({
     {"img": "metastasis", "box": [[159, 440, 63, 58]], "name": "Fibrous stroma", "also": ["stroma", "fibrosis", "stroma and inflammation"], "note": "Collagen and spindle cells around the tumour, laid down in response to it."},
     {"img": "metastasis", "box": [[627, 37, 81, 61]], "name": "Hepatocytes", "also": ["normal liver", "normal hepatocytes"], "ask": "What are the cells in the highlighted area?", "note": "Pink polygonal cells with round central nuclei. This is the liver beside the tumour."},
     {"img": "adenoma", "box": [[2, 0, 164, 32]], "name": "Normal liver", "also": ["liver", "normal"], "note": "Even, brown tissue."},
-    {"img": "adenoma", "box": [[206, 0, 226, 36]], "name": "Hepatocellular adenoma", "also": ["hepatic adenoma", "liver adenoma", "liver cell adenoma", "adenoma"], "note": "A benign tumour of hepatocytes, here with dark areas of bleeding. Linked to the combined pill."}
+    {"img": "adenoma", "box": [[206, 0, 226, 36]], "name": "Hepatocellular adenoma", "also": ["hepatic adenoma", "liver adenoma", "liver cell adenoma", "adenoma"], "note": "A benign tumour of hepatocytes, here with dark areas of bleeding. Linked to the combined pill."},
+    {"img": "iron", "note": "Iron stains blue. It is inside the liver cells, as grains."}
   ],
 
   questions: [
@@ -181,6 +183,9 @@ HISTO.add({
     {"a":{"img":"acute","name":"Acute hepatitis","tell":"Damage and inflammation are spread through the lobule."},"b":{"img":"chronic","name":"Chronic hepatitis","tell":"Lymphocytes are crowded into the portal tract."},"key":"Look at where the inflammation is: in the lobule for acute, in the portal tracts for chronic."},
     {"a":{"img":"spotty","name":"Spotty necrosis","tell":"A small patch where a few cells have died."},"b":{"img":"confluent","name":"Confluent necrosis","tell":"A large area of dead cells, joined together around the vein."},"key":"A few cells is spotty. Whole areas joined together is confluent, and more severe."},
     {"a":{"img":"hcc-2","name":"Hepatocellular carcinoma","tell":"Thick plates of cells that still look like liver cells. No glands."},"b":{"img":"cholangio","name":"Cholangiocarcinoma","tell":"Glands set in dense fibrous stroma."},"key":"Glands in fibrous stroma suggest bile duct cancer. Thick plates suggest hepatocellular carcinoma."},
-    {"a":{"img":"hcc-2","name":"Hepatocellular carcinoma","tell":"Pink cells like liver cells, in thick plates."},"b":{"img":"mets-hist","name":"Metastatic adenocarcinoma","tell":"Crowded, dark glands, often from the bowel."},"key":"The liver does not normally form glands like these, so think of a tumour that has spread there."}
+    {"a":{"img":"hcc-2","name":"Hepatocellular carcinoma","tell":"Pink cells like liver cells, in thick plates."},"b":{"img":"mets-hist","name":"Metastatic adenocarcinoma","tell":"Crowded, dark glands, often from the bowel."},"key":"The liver does not normally form glands like these, so think of a tumour that has spread there."},
+    {"a":{"img":"lobules","name":"Central vein","tell":"A single, thin-walled space in the middle of the lobule.","ask":"a central vein","at":[{"e":[780,307,38,34]}]},"b":{"img":"lobules","name":"Portal tract","tell":"At the corner of the lobule. It holds an artery, a vein and a bile duct.","ask":"a portal tract","at":[{"e":[846,158,38,34]}]},"key":"One vessel on its own is a central vein. A group of three is a portal tract."},
+    {"a":{"img":"micro-macro","name":"Macrovesicular steatosis","tell":"One large droplet pushes the nucleus to the edge.","at":[{"e":[423,371,46,46]},{"e":[426,539,50,62]},{"e":[348,468,32,42]}]},"b":{"img":"micro-macro","name":"Microvesicular steatosis","tell":"Many tiny droplets, with the nucleus still in the middle.","at":[{"e":[255,468,44,46]}]},"key":"Look for the nucleus: at the edge in macrovesicular, central in microvesicular."},
+    {"a":{"img":"iron","name":"Perls stain","tell":"Blue grains inside the liver cells. This is iron, as in haemochromatosis."},"b":{"img":"trichrome","name":"Trichrome stain","tell":"Blue bands between nodules of liver cells. This is collagen, as in cirrhosis."},"key":"Both stain blue. Grains inside cells are iron, and bands between cells are collagen."}
   ]
 });
