@@ -34,7 +34,7 @@ var HISTO = (function () {
     if (item && item.img) new Image().src = src(sys.id, item.img);
     if (item && item.a) [item.a, item.b].forEach(function (d) { new Image().src = src(d.sys || sys.id, d.img); });
   }
-  function lower(t) { return /^([A-Z]{2}|Burkitt|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function lower(t) { return /^([A-Z]{2}|Burkitt|Purkinje|Toxoplasma|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
 
   /* ---------- saved progress ---------- */
   // Kept in this browser only. If storage is blocked, it lasts until the page closes.
@@ -479,7 +479,7 @@ var HISTO = (function () {
       var go = h("button", { "class": "btn main", type: "button", onclick: to.next }, to.last ? "See results" : "Next");
       v.pick(null); v.show([], { at: f.spots }, false);
       seen.forEach(function (p, n) { v.dot(p, ok && n === seen.length - 1); });
-      say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + f.name : f.name + " is outlined on the slide"), h("p", {}, f.note)));
+      say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + f.name : "Outlined on the slide: " + lower(f.name)), h("p", {}, f.note)));
       give.replaceWith(go); if (to.undo) row.append(to.undo);
       go.focus({ preventScroll: true });
       if (go.getBoundingClientRect().bottom > innerHeight) go.scrollIntoView({ block: "end" });

@@ -75,6 +75,7 @@ Cardiovascular images, all resized:
 
 - Intercalated discs: [S. Girod, A. Becker](https://commons.wikimedia.org/wiki/File:Glanzstreifen.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
 - Purkinje fibres: [A. Scalese, M. Häggström](https://commons.wikimedia.org/wiki/File:Endocardium_and_subendocardium_histology.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), labels covered
+- Purkinje fibres, unlabelled: [A. Scalese](https://commons.wikimedia.org/wiki/File:Purkinje_fibers_2.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped
 - Giant cell arteritis, temporal artery: [Nephron](https://commons.wikimedia.org/wiki/File:Giant_cell_arteritis_--_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
 - Aortic stenosis, gross: [CDC, E. P. Ewing Jr](https://commons.wikimedia.org/wiki/File:Aortic_stenosis_rheumatic,_gross_pathology_20G0014_lores.jpg), public domain
 - Cardiac amyloidosis, Congo red: [Nephron](https://commons.wikimedia.org/wiki/File:Cardiac_amyloidosis_high_mag.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), cropped
