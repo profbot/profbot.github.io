@@ -3,11 +3,12 @@
    If the number does not match the module, the browser console says so. */
 HISTO.start([
   ["cardiovascular", "Cardiovascular", "myocardium", 59],
-  ["endocrine", "Endocrine", "graves", 24],
-  ["female-reproductive", "Female reproductive", "endometrioid", 28],
-  ["haematology", "Haematology", "cml-blood", 58],
-  ["liver", "Liver", "trichrome", 27],
-  ["male-reproductive", "Male reproductive", "bph", 19],
-  ["renal", "Renal", "corpuscle", 40],
+  ["endocrine", "Endocrine", "graves", 28],
+  ["female-reproductive", "Female reproductive", "endometrioid", 30],
+  ["haematology", "Haematology", "cml-blood", 59],
+  ["liver", "Liver", "trichrome", 28],
+  ["male-reproductive", "Male reproductive", "bph", 21],
+  ["perinatal", "Perinatal pathology", "rsv-stain", 17],
+  ["renal", "Renal", "corpuscle", 46],
   ["respiratory", "Respiratory", "epithelium", 57]
 ]);

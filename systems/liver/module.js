@@ -42,7 +42,8 @@ HISTO.add({
     "lobules": {"w": 990, "h": 680, "title": "Liver lobule"},
     "necrosis": {"w": 895, "h": 1017, "title": "Patterns of necrosis"},
     "cirrhosis": {"w": 970, "h": 600, "title": "Cirrhosis, whole section"},
-    "metastasis": {"w": 734, "h": 631, "title": "Metastasis from the colon"}
+    "metastasis": {"w": 734, "h": 631, "title": "Metastasis from the colon"},
+    "adenoma": {"w": 466, "h": 312, "title": "Hepatocellular adenoma, gross"}
   },
 
   cards: [
@@ -120,7 +121,9 @@ HISTO.add({
     {"img": "cirrhosis", "box": [[0, 373, 148, 58]], "name": "Patchy inflammation", "also": ["inflammation"], "note": "Small dark lymphocytes, mostly in the fibrous septa. They suggest that liver damage is continuing."},
     {"img": "metastasis", "box": [[375, 277, 63, 57]], "name": "Metastatic gland-forming adenocarcinoma", "also": ["adenocarcinoma", "metastatic adenocarcinoma", "gland forming adenocarcinoma"], "note": "Irregular glands of dark, crowded cells that resemble the bowel tumour they came from."},
     {"img": "metastasis", "box": [[159, 440, 63, 58]], "name": "Fibrous stroma", "also": ["stroma", "fibrosis", "stroma and inflammation"], "note": "Collagen and spindle cells around the tumour, laid down in response to it."},
-    {"img": "metastasis", "box": [[627, 37, 81, 61]], "name": "Hepatocytes", "also": ["normal liver", "normal hepatocytes"], "ask": "What are the cells in the highlighted area?", "note": "Pink polygonal cells with round central nuclei. This is the liver beside the tumour."}
+    {"img": "metastasis", "box": [[627, 37, 81, 61]], "name": "Hepatocytes", "also": ["normal liver", "normal hepatocytes"], "ask": "What are the cells in the highlighted area?", "note": "Pink polygonal cells with round central nuclei. This is the liver beside the tumour."},
+    {"img": "adenoma", "box": [[2, 0, 164, 32]], "name": "Normal liver", "also": ["liver", "normal"], "note": "Even, brown tissue."},
+    {"img": "adenoma", "box": [[206, 0, 226, 36]], "name": "Hepatocellular adenoma", "also": ["hepatic adenoma", "liver adenoma", "liver cell adenoma", "adenoma"], "note": "A benign tumour of hepatocytes, here with dark areas of bleeding. Linked to the combined pill."}
   ],
 
   questions: [
@@ -150,6 +153,7 @@ HISTO.add({
     {"img": "feathery", "stem": "A 58 year old woman has jaundice and itching from a blocked bile duct. Her biopsy shows swollen hepatocytes with foamy cytoplasm.", "lead": "What causes this change?", "options": ["Copper overload", "Glycogen storage", "Iron overload", "Retained bile", "Triglyceride build-up"], "answer": 3, "why": "This is feathery degeneration. Bile salts held in the liver damage hepatocytes, which become foamy, often with brown bile pigment. In steatosis the fat droplets are clear, round and sharply outlined."},
     {"img": "micro-macro", "stem": "This liver biopsy contains fat. The red arrows show cells with one large droplet each.", "lead": "Where is the nucleus in these cells?", "options": ["At the centre of the cell", "In the droplet", "It has been lost", "Pushed to the edge", "Surrounded by small droplets"], "answer": 3, "why": "In macrovesicular steatosis one large droplet pushes the nucleus to the side. In microvesicular steatosis many small droplets surround a central nucleus."},
     {"img": "confluent", "stem": "A 35 year old woman has severe acute hepatitis. Large areas of hepatocytes have been lost, as shown.", "lead": "Which blood result best shows that her liver is failing?", "options": ["High albumin", "High platelet count", "Low bilirubin", "Low white cell count", "Prolonged prothrombin time"], "answer": 4, "why": "The liver makes most clotting factors, and some last only hours, so prothrombin time rises quickly in liver failure. Bilirubin rises too. Albumin falls, but slowly."},
-    {"img": "cirrhosis-gross", "stem": "The image shows the liver of a 56 year old man who drank heavily. The nodules are small and even.", "lead": "What size are the nodules in micronodular cirrhosis?", "options": ["Less than 3 mm", "5 to 10 mm", "1 to 2 cm", "3 to 5 cm", "More than 5 cm"], "answer": 0, "why": "Micronodular cirrhosis has nodules under 3 mm and is typical of alcohol-related disease. Macronodular cirrhosis has larger, uneven nodules and is more typical of viral hepatitis. One can change into the other."}
+    {"img": "cirrhosis-gross", "stem": "The image shows the liver of a 56 year old man who drank heavily. The nodules are small and even.", "lead": "What size are the nodules in micronodular cirrhosis?", "options": ["Less than 3 mm", "5 to 10 mm", "1 to 2 cm", "3 to 5 cm", "More than 5 cm"], "answer": 0, "why": "Micronodular cirrhosis has nodules under 3 mm and is typical of alcohol-related disease. Macronodular cirrhosis has larger, uneven nodules and is more typical of viral hepatitis. One can change into the other."},
+    {"img": "adenoma", "mark": "Hepatocellular adenoma", "stem": "A 34 year old woman has sudden pain under her right ribs. She has taken the combined pill for 12 years. The image shows a benign liver tumour with the same diagnosis.", "lead": "What is the highlighted tumour?", "options": ["Cholangiocarcinoma", "Colorectal metastasis", "Haemangioma", "Hepatocellular adenoma", "Hepatocellular carcinoma"], "answer": 3, "why": "Oestrogen helps hepatocellular adenomas to grow. They are benign, but can bleed suddenly. Hepatocellular carcinoma usually arises in a cirrhotic liver."}
   ]
 });

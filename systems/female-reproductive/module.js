@@ -34,7 +34,9 @@ HISTO.add({
     "smear": {"w": 1000, "h": 502, "title": "Cervical smear cells"},
     "smear-grade": {"w": 1000, "h": 476, "title": "Cervical smear grades"},
     "cin": {"w": 1000, "h": 797, "title": "Cervical intraepithelial neoplasia"},
-    "cin-2": {"w": 1000, "h": 356, "title": "CIN, side by side"}
+    "cin-2": {"w": 1000, "h": 356, "title": "CIN, side by side"},
+    "syphilis": {"w": 701, "h": 625, "title": "Syphilis, dark field microscopy"},
+    "gestational": {"w": 1280, "h": 814, "title": "Gestational choriocarcinoma"}
   },
 
   cards: [
@@ -88,7 +90,9 @@ HISTO.add({
     {"img": "cin-2", "box": [[105, 301, 70, 21]], "name": "Normal", "note": "Cells mature towards the surface.", "ask": "Which grade is the highlighted panel?"},
     {"img": "cin-2", "box": [[355, 301, 50, 21]], "name": "CIN 1", "also": ["cin i", "cin1"], "note": "Lower third.", "ask": "Which grade is the highlighted panel?"},
     {"img": "cin-2", "box": [[585, 301, 60, 21]], "name": "CIN 2", "also": ["cin ii", "cin2"], "note": "Lower two thirds.", "ask": "Which grade is the highlighted panel?"},
-    {"img": "cin-2", "box": [[820, 301, 65, 21]], "name": "CIN 3", "also": ["cin iii", "cin3"], "note": "Upper third.", "ask": "Which grade is the highlighted panel?"}
+    {"img": "cin-2", "box": [[820, 301, 65, 21]], "name": "CIN 3", "also": ["cin iii", "cin3"], "note": "Upper third.", "ask": "Which grade is the highlighted panel?"},
+    {"img": "syphilis", "note": "Thin, tightly coiled spirochaetes glow against a dark background."},
+    {"img": "gestational", "note": "Sheets of abnormal trophoblast with bleeding, and no chorionic villi."}
   ],
 
   questions: [
@@ -119,6 +123,8 @@ HISTO.add({
     {"img": "mucinous-gross", "stem": "A 55 year old woman has a very large ovarian mass. It has many cysts filled with thick, jelly-like fluid.", "lead": "Which type of tumour is most likely?", "options": ["Dysgerminoma", "Granulosa cell tumour", "Mucinous tumour", "Serous tumour", "Thecoma"], "answer": 2, "why": "Mucinous tumours are often very large, with many cysts of sticky mucin. Serous tumours tend to have fewer cysts, with thin watery fluid. Thecomas and dysgerminomas are usually solid."},
     {"img": "serous-adeno", "stem": "A 63 year old woman has ascites and a raised CA-125. The ovarian biopsy shows a high-grade serous carcinoma.", "lead": "Which gene is mutated in almost all of these tumours?", "options": ["BRAF", "KRAS", "PTEN", "TP53", "VHL"], "answer": 3, "why": "TP53 is mutated in nearly all high-grade serous carcinomas, and many start in the end of the uterine tube. KRAS and BRAF mutations are linked to low-grade serous tumours. PTEN loss is linked to endometrioid tumours."},
     {"img": "teratoma", "stem": "A 24 year old woman has an ovarian cyst removed. The wall contains skin with a hair follicle, and other mature tissue.", "lead": "From which type of cell does this tumour arise?", "options": ["Endothelial cell", "Germ cell", "Granulosa cell", "Surface epithelial cell", "Theca cell"], "answer": 1, "why": "A mature cystic teratoma arises from a germ cell, which can form tissue from all three germ layers. It is benign in most cases. Granulosa and theca cells give sex cord-stromal tumours."},
-    {"img": "thecoma", "stem": "A 62 year old woman has vaginal bleeding and a solid ovarian tumour. It is made of plump theca cells, shown here.", "lead": "What is the tumour most likely to have caused in the uterus?", "options": ["Cervical ectropion", "Endometrial atrophy", "Endometrial hyperplasia", "Pelvic inflammatory disease", "Uterine prolapse"], "answer": 2, "why": "Thecomas often make oestrogen. With no progesterone to oppose it, the endometrium keeps growing and may bleed. Atrophy is the usual state after the menopause, when oestrogen is low."}
+    {"img": "thecoma", "stem": "A 62 year old woman has vaginal bleeding and a solid ovarian tumour. It is made of plump theca cells, shown here.", "lead": "What is the tumour most likely to have caused in the uterus?", "options": ["Cervical ectropion", "Endometrial atrophy", "Endometrial hyperplasia", "Pelvic inflammatory disease", "Uterine prolapse"], "answer": 2, "why": "Thecomas often make oestrogen. With no progesterone to oppose it, the endometrium keeps growing and may bleed. Atrophy is the usual state after the menopause, when oestrogen is low."},
+    {"img": "syphilis", "stem": "A 28 year old woman has a single, painless ulcer on her vulva. Fluid from it is viewed with dark field microscopy.", "lead": "Which organism is shown?", "options": ["Candida albicans", "Herpes simplex virus", "Neisseria gonorrhoeae", "Treponema pallidum", "Trichomonas vaginalis"], "answer": 3, "why": "These coiled spirochaetes cause syphilis, and a painless ulcer is the first stage. They are too thin to see on a Gram stain. Herpes causes painful blisters."},
+    {"img": "gestational", "stem": "A 31 year old woman has heavy bleeding three months after a molar pregnancy. The image shows a uterine tumour with the same diagnosis: abnormal trophoblast with no villi.", "lead": "Which blood test is used to follow her treatment?", "options": ["Alpha-fetoprotein", "CA-125", "Carcinoembryonic antigen", "Human chorionic gonadotrophin", "Inhibin"], "answer": 3, "why": "This is choriocarcinoma. Its syncytiotrophoblast cells make human chorionic gonadotrophin, so the level shows how much tumour is left. It usually responds well to chemotherapy."}
   ]
 });

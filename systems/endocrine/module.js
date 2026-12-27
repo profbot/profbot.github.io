@@ -35,7 +35,11 @@ HISTO.add({
     "adrenal-medulla": {"w": 900, "h": 680, "title": "Adrenal medulla"},
     "pancreas": {"w": 792, "h": 680, "title": "Pancreas"},
     "pit-gross": {"w": 844, "h": 672, "title": "Pituitary tumour, brain"},
-    "scalloping": {"w": 865, "h": 610, "title": "Graves disease, colloid"}
+    "scalloping": {"w": 865, "h": 610, "title": "Graves disease, colloid"},
+    "adrenal-tumours": {"w": 900, "h": 285, "title": "Adrenal adenoma and carcinoma"},
+    "parathyroid-thyroid": {"w": 734, "h": 488, "title": "Parathyroid beside thyroid"},
+    "chief-oxyphil": {"w": 742, "h": 558, "title": "Chief and oxyphil cells"},
+    "graves-follicle": {"w": 1024, "h": 768, "title": "Graves disease, follicle"}
   },
 
   cards: [
@@ -90,7 +94,14 @@ HISTO.add({
     {"img": "pancreas", "box": [[52, 495, 223, 35]], "name": "Exocrine acini", "also": ["acini", "acinus"], "note": "Majority of the gland; acinar cells with secretory (zymogen) granules"},
     {"img": "pancreas", "box": [[478, 473, 314, 109]], "name": "Islet of Langerhans", "also": ["islet", "islets of langerhans"], "note": "Pale-staining, ovoid cluster of endocrine cells"},
     {"img": "pit-gross", "box": [[283, 441, 216, 61]], "name": "Pituitary adenoma", "also": ["adenoma"], "note": "A large tumour pressing on the structures above it."},
-    {"img": "scalloping", "box": [[608, 218, 221, 61]], "name": "Scalloping of the colloid", "also": ["scalloping", "scalloped colloid"], "note": "Reflects increased colloid use to produce thyroxine", "ask": "What is this change at the edge of the colloid called?"}
+    {"img": "scalloping", "box": [[608, 218, 221, 61]], "name": "Scalloping of the colloid", "also": ["scalloping", "scalloped colloid"], "note": "Reflects increased colloid use to produce thyroxine", "ask": "What is this change at the edge of the colloid called?"},
+    {"img": "adrenal-tumours", "box": [[28, 214, 146, 46]], "name": "Adrenal adenoma", "also": ["adenoma", "adrenal cortical adenoma", "cortical adenoma"], "note": "Pale, lipid-filled cells that look like normal zona fasciculata."},
+    {"img": "adrenal-tumours", "box": [[516, 222, 156, 48]], "name": "Adrenal carcinoma", "also": ["carcinoma", "adrenal cortical carcinoma", "adrenocortical carcinoma", "cortical carcinoma"], "note": "Disorganised growth, crossed by bands of fibrous tissue."},
+    {"img": "chief-oxyphil", "box": [[112, 44, 112, 46]], "name": "Chief cells", "also": ["chief cell", "principal cells"], "note": "Small cells with dark nuclei. They make parathyroid hormone."},
+    {"img": "chief-oxyphil", "box": [[431, 151, 128, 46]], "name": "Oxyphil cells", "also": ["oxyphil cell", "oxyphils"], "note": "Larger and pinker, because they are packed with mitochondria."},
+    {"img": "parathyroid-thyroid", "at": [{"e": [232, 268, 92, 178, 24]}], "ask": "Which gland is highlighted?", "name": "Parathyroid", "also": ["parathyroid gland"], "note": "Densely packed small cells, with no colloid."},
+    {"img": "parathyroid-thyroid", "at": [{"e": [585, 235, 135, 165, 0]}], "ask": "Which gland is highlighted?", "name": "Thyroid", "also": ["thyroid gland"], "note": "Follicles filled with pink colloid."},
+    {"img": "graves-follicle", "note": "Tall, crowded follicle cells with pale bubbles at the edge of the colloid. Lymphocytes have gathered below."}
   ],
 
   questions: [
@@ -117,6 +128,10 @@ HISTO.add({
     {"img": "alpha", "stem": "This islet is stained for one hormone. Brown is positive.", "lead": "What does this hormone do?", "options": ["Lowers blood calcium", "Lowers blood glucose", "Raises blood glucose", "Slows stomach emptying", "Stops all islet hormones"], "answer": 2, "why": "The stained cells lie at the edge, so they are alpha cells making glucagon. It breaks down liver glycogen. A stained centre would suggest beta cells and insulin."},
     {"img": "insulitis", "stem": "A 12 year old girl has weight loss, thirst and passes a lot of urine. The image shows this disease in the pancreas.", "lead": "Which cells do the arrows show?", "options": ["Eosinophils", "Macrophages only", "Mast cells", "Neutrophils", "T lymphocytes"], "answer": 4, "why": "This is insulitis in type 1 diabetes. T lymphocytes destroy beta cells, so islets become small and few."},
     {"img": "amyloid", "stem": "The image shows a pancreatic islet from a 67 year old man.", "lead": "Which disease is most likely?", "options": ["Acute pancreatitis", "Cystic fibrosis", "Insulinoma", "Type 1 diabetes", "Type 2 diabetes"], "answer": 4, "why": "The pale material is amyloid, which collects in islets in type 2 diabetes. Type 1 diabetes shows lymphocytes and shrinking islets."},
-    {"img": "hyaline", "stem": "The arrow shows a small vessel from a patient with long-standing diabetes.", "lead": "What change is shown?", "options": ["Atheroma", "Fibrinoid necrosis", "Granulomatous arteritis", "Hyaline arteriolosclerosis", "Thrombosis"], "answer": 3, "why": "The wall is thick, smooth and pink. This is hyaline arteriolosclerosis, a small vessel change in diabetes and hypertension. In the kidney it contributes to nephropathy."}
+    {"img": "hyaline", "stem": "The arrow shows a small vessel from a patient with long-standing diabetes.", "lead": "What change is shown?", "options": ["Atheroma", "Fibrinoid necrosis", "Granulomatous arteritis", "Hyaline arteriolosclerosis", "Thrombosis"], "answer": 3, "why": "The wall is thick, smooth and pink. This is hyaline arteriolosclerosis, a small vessel change in diabetes and hypertension. In the kidney it contributes to nephropathy."},
+    {"img": "adrenal-tumours", "stem": "Both panels show adrenal tumours that caused Cushing syndrome. The left looks like normal cortex. The right is disorganised, with bands of fibrous tissue.", "lead": "Which finding would prove that a tumour like this is malignant?", "options": ["Cortisol secretion", "Lipid in the cells", "Shrinkage of the other adrenal gland", "Spread to other organs", "Yellow cut surface"], "answer": 3, "why": "The left is an adenoma and the right is a carcinoma. Both can make cortisol, which suppresses ACTH and shrinks the other gland. Only malignant tumours spread."},
+    {"img": "parathyroid-thyroid", "mark": "Parathyroid", "stem": "The image shows two neck glands side by side.", "lead": "What does the hormone from the highlighted gland do to phosphate in the kidney?", "options": ["Blocks its filtration", "Changes it into calcium", "Has no effect on it", "Increases its excretion", "Increases its reabsorption"], "answer": 3, "why": "This is parathyroid: packed small cells with no colloid. Parathyroid hormone raises blood calcium and makes the kidney lose phosphate."},
+    {"img": "chief-oxyphil", "mark": "Chief cells", "stem": "The image shows the two main cell types of the parathyroid gland.", "lead": "How do the highlighted cells detect that blood calcium is high?", "options": ["Calcitonin receptor", "Calcium-sensing receptor", "Parathyroid hormone receptor", "Thyroid stimulating hormone receptor", "Vitamin D binding protein"], "answer": 1, "why": "These are chief cells. When calcium binds the calcium-sensing receptor, they release less parathyroid hormone. Inactivating mutations cause familial hypocalciuric hypercalcaemia."},
+    {"img": "graves-follicle", "stem": "A 34 year old woman has an overactive thyroid and bulging eyes. The image shows a thyroid with the same disease.", "lead": "Which cells behind the eye do her antibodies act on?", "options": ["Corneal epithelial cells", "Lens fibres", "Orbital fibroblasts", "Retinal ganglion cells", "Rods and cones"], "answer": 2, "why": "This is Graves disease. Fibroblasts behind the eye also carry the TSH receptor. When stimulated, they make water-attracting molecules, so the tissue swells."}
   ]
 });

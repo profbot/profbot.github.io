@@ -19,7 +19,9 @@ HISTO.add({
     "zones": {"w": 1000, "h": 727, "title": "Zones of the prostate"},
     "spermatogenesis": {"w": 1000, "h": 1014, "title": "Seminiferous epithelium"},
     "choriocarcinoma": {"w": 766, "h": 582, "title": "Choriocarcinoma"},
-    "teratoma": {"w": 675, "h": 497, "title": "Teratoma"}
+    "teratoma": {"w": 675, "h": 497, "title": "Teratoma"},
+    "prostate-glands": {"w": 1280, "h": 793, "title": "Prostate, benign and malignant glands"},
+    "gonorrhoea": {"w": 701, "h": 440, "title": "Gonorrhoea, Gram stain"}
   },
 
   cards: [
@@ -59,7 +61,10 @@ HISTO.add({
     {"img": "choriocarcinoma", "box": [[190, 290, 333, 44]], "name": "Syncytiotrophoblast-like cells", "also": ["syncytiotrophoblast", "syncytiotrophoblasts"], "note": "Large cells with many dark nuclei. They make hCG."},
     {"img": "teratoma", "box": [[86, 162, 128, 30]], "name": "Cartilage", "also": ["mature cartilage"], "note": "From mesoderm."},
     {"img": "teratoma", "box": [[91, 365, 111, 30]], "name": "Glands", "also": ["ducts", "ducts glands", "gland", "duct"], "note": "Spaces lined by epithelium. With cartilage nearby, they show that the tumour contains several tissue types."},
-    {"img": "teratoma", "box": [[542, 388, 105, 30]], "name": "Hair follicles", "also": ["hair follicle"], "note": "From ectoderm."}
+    {"img": "teratoma", "box": [[542, 388, 105, 30]], "name": "Hair follicles", "also": ["hair follicle"], "note": "From ectoderm."},
+    {"img": "prostate-glands", "box": [[938, 272, 309, 174]], "name": "Benign gland", "also": ["benign", "normal gland", "benign glands", "normal glands"], "note": "Two cell layers, including a basal layer, and small nucleoli."},
+    {"img": "prostate-glands", "box": [[137, 586, 245, 150]], "name": "Malignant gland", "also": ["malignant", "malignant glands", "adenocarcinoma", "prostate adenocarcinoma", "cancer", "prostate cancer"], "note": "Small and crowded, with one cell layer and large nucleoli. The basal layer is lost."},
+    {"img": "gonorrhoea", "note": "Pink (Gram-negative) pairs of cocci sit inside neutrophils, shown by the arrows."}
   ],
 
   questions: [
@@ -81,6 +86,8 @@ HISTO.add({
     {"img": "teratoma", "mark": "Cartilage", "stem": "A 25 year old man has a testicular tumour that contains the highlighted tissue.", "lead": "How should this tumour be regarded in an adult man?", "options": ["As a cyst", "As a normal variant", "As benign", "As infected", "As malignant"], "answer": 4, "why": "Cartilage, glands and hair follicles show a teratoma. In men after puberty, teratomas are treated as malignant, however mature they look. Ovarian mature teratomas are usually benign."},
     {"img": "mixed", "stem": "This testis was removed from a 27 year old man.", "lead": "Which finding makes a pure seminoma unlikely?", "options": ["A lobulated surface", "A painless lump", "A pale colour", "A smooth capsule", "Haemorrhage and necrosis"], "answer": 4, "why": "The varied surface with haemorrhage and necrosis suggests a mixed germ cell tumour. Seminomas are pale and even."},
     {"stem": "A 24 year old man has a solid testicular mass on ultrasound.", "lead": "Why is a needle biopsy avoided?", "options": ["It causes infertility", "It could spread the tumour", "It is too painful", "The result takes too long", "Tumour markers are always enough"], "answer": 1, "why": "A biopsy could spill tumour cells. A solid mass is assumed to be malignant and removed through the groin (radical inguinal orchidectomy)."},
-    {"stem": "A 21 year old man has a testicular tumour with raised alpha-fetoprotein.", "lead": "Which component is present?", "options": ["Choriocarcinoma", "Leydig cell tumour", "Lymphoma", "Pure seminoma", "Yolk sac tumour"], "answer": 4, "why": "Yolk sac tumour cells secrete AFP. A pure seminoma does not. Choriocarcinoma secretes hCG, and LDH reflects the amount of tumour."}
+    {"stem": "A 21 year old man has a testicular tumour with raised alpha-fetoprotein.", "lead": "Which component is present?", "options": ["Choriocarcinoma", "Leydig cell tumour", "Lymphoma", "Pure seminoma", "Yolk sac tumour"], "answer": 4, "why": "Yolk sac tumour cells secrete AFP. A pure seminoma does not. Choriocarcinoma secretes hCG, and LDH reflects the amount of tumour."},
+    {"img": "prostate-glands", "mark": "Malignant gland", "stem": "This prostate biopsy shows benign and malignant glands side by side.", "lead": "Which layer have the highlighted glands lost?", "options": ["Basal cell layer", "Basement membrane", "Fibromuscular stroma", "Secretory cell layer", "Serosa"], "answer": 0, "why": "Malignant glands have a single layer of cells, with no basal layer. Benign glands have two layers. Staining for basal cells helps to confirm cancer."},
+    {"img": "gonorrhoea", "stem": "A 24 year old man has pain on passing urine and a yellow discharge. A Gram stain shows pink pairs of cocci inside neutrophils.", "lead": "Which organism is the most likely cause?", "options": ["Chlamydia trachomatis", "Escherichia coli", "Neisseria gonorrhoeae", "Staphylococcus aureus", "Treponema pallidum"], "answer": 2, "why": "Gram-negative diplococci inside neutrophils are typical of gonorrhoea. Chlamydia is too small to see on a Gram stain."}
   ]
 });

@@ -30,7 +30,7 @@ Results and unfinished quizzes are kept in the visitor's own browser (localStora
 
 ## Why it stays fast
 
-The first page loads only the list of systems and eight small pictures. A system's data loads when you open it, and each image loads when it is needed. Extra systems do not slow the first page.
+The first page loads only the list of systems and nine small pictures. A system's data loads when you open it, and each image loads when it is needed. Extra systems do not slow the first page.
 
 ## Credits
 
