@@ -84,6 +84,7 @@ form input{width:100%;background:var(--bg);border:2px solid var(--ink);border-ra
 .say{border-radius:4px;padding:11px 13px;background:var(--pale)}
 .say.good{background:var(--goodbg)}.say.good strong{color:var(--good)}
 .say.bad{background:var(--badbg)}.say.bad strong{color:var(--bad)}
+.fix{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-top:10px;overflow-wrap:anywhere}
 .opts{display:grid;gap:7px}
 .opts button{display:grid;grid-template-columns:1.4em 1fr;gap:8px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:4px;padding:9px 11px;line-height:1.35;color:var(--ink)}
 .opts button:not(:disabled):hover{border-color:var(--ink)}

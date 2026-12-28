@@ -54,7 +54,7 @@ HISTO.add({
     {"img": "mammogram-old", "note": "Fat has replaced stroma, so the breast looks dark."},
     {"img": "fibro-intra", "ask": "Which benign breast tumour is this?", "name": "Fibroadenoma", "note": "Stroma squeezes the ducts into slits."},
     {"img": "fibro-peri", "note": "Stroma surrounds open ducts."},
-    {"img": "serous", "ask": "What are the dark concentric structures called?", "name": "Psammoma bodies", "also": ["psammoma body"], "note": "Layered calcium, often seen in serous carcinoma."},
+    {"img": "serous", "ask": "What are the dark concentric structures called?", "name": "Psammoma bodies", "also": ["psammoma body", "psammoma"], "note": "Layered calcium, often seen in serous carcinoma."},
     {"img": "mucinous", "note": "Tall cells filled with pale mucin."},
     {"img": "endometrioid", "note": "Tubular glands that resemble endometrium."},
     {"img": "mucinous-gross", "note": "Many cysts filled with jelly-like fluid."},

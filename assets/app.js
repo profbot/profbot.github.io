@@ -86,43 +86,59 @@ var HISTO = (function () {
   function tally(p) { return p.done ? p.done + " done, " + Math.round(p.right / p.done * 100) + "% right" : "not started"; }
 
   /* ---------- checking a typed name ---------- */
+  var NUMS = { i: "1", ii: "2", iii: "3", iv: "4", one: "1", two: "2", three: "3", four: "4" };
   function norm(t) {
     return t.toLowerCase().replace(/α/g, "alpha").replace(/β/g, "beta").normalize("NFD").replace(/[\u0300-\u036f'’]/g, "").replace(/\(.*?\)/g, " ")
-      .replace(/[^a-z0-9]+/g, " ").replace(/\b(the|an|of)\b/g, " ").replace(/^\s*a\s/, " ").replace(/\s+/g, " ").trim();
+      .replace(/[^a-z0-9]+/g, " ").replace(/\b(the|an|of)\b/g, " ").replace(/^\s*a\s(?!\s*cells?\s*$)/, " ").trim().split(/\s+/)
+      .map(function (w) { return NUMS.hasOwnProperty(w) ? NUMS[w] : w; }).join(" ");
   }
+  // How many slips turn one word into another. Two swapped letters count as one slip.
   function distance(a, b) {
-    var row = [], i, j, prev, tmp;
-    for (j = 0; j <= b.length; j++) row[j] = j;
-    for (i = 1; i <= a.length; i++) {
-      prev = row[0]; row[0] = i;
-      for (j = 1; j <= b.length; j++) { tmp = row[j]; row[j] = Math.min(row[j] + 1, row[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = tmp; }
+    var d = [], i, j;
+    for (i = 0; i <= a.length; i++) {
+      d[i] = [i];
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = !i ? j : Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+      }
     }
-    return row[b.length];
+    return d[a.length][b.length];
   }
   function has(t, w) { return (" " + t + " ").indexOf(" " + w + " ") > -1; }
-  // Pairs that must never be excused as typos of each other.
-  var PAIRS = [["thick", "thin"], ["proximal", "distal"], ["afferent", "efferent"], ["ascending", "descending"], ["anterior", "posterior"], ["intima", "media"], ["low", "high"]];
+  // Words, or parts of words, that must never be excused as typos of each other.
+  var PAIRS = [["thick", "thin"], ["proximal", "distal"], ["afferent", "efferent"], ["ascending", "descending"], ["anterior", "posterior"], ["intima", "media"], ["low", "high"],
+    ["micro", "macro"], ["inter", "intra"], ["hyper", "hypo"], ["external", "internal"], ["outer", "inner"], ["peri", "para"], ["blast", "clast"], ["itis", "osis"], ["ureter", "urethra"],
+    ["arteriole", "artery"], ["venule", "vein"], ["papilla", "capilla"], ["monoblast", "myoblast"], ["glomerulosa", "glomerulus"], ["hepatoma", "teratoma"], ["monocyte", "podocyte"]];
   function names(c) { return [c.name].concat(c.also || []).map(norm); }
   function one(n) { return n.replace(/s$/, ""); }
-  function score(text, c) {
-    var best = 99, digits = text.replace(/\D/g, "");
-    names(c).forEach(function (n) {
-      var d = distance(text, n), allow = n.length < 5 ? 0 : n.length < 9 ? 1 : 2;
-      var clash = digits !== n.replace(/\D/g, "") || PAIRS.some(function (p) { return p.some(function (w, i) { return has(text, w) && has(n, p[1 - i]) && !has(n, w); }); });
-      if (!clash && d <= allow && d < best) best = d;
-    });
-    return best;
+  // Very short words and numbers must match exactly: B cells are not a typo of C cells.
+  function slips(x, y) {
+    if (one(x) === one(y)) return 0;
+    var len = Math.min(x.length, y.length), d;
+    if (len < 4 || /\d/.test(x + y)) return 99;
+    d = distance(x, y);
+    if (d > (len < 8 ? 1 : 2)) return 99;
+    return PAIRS.some(function (p) { return p.some(function (w, i) { return y.indexOf(w) > -1 && distance(x, y.replace(w, p[1 - i])) < d; }); }) ? 99 : d;
   }
+  function match(text, n) {
+    var a = text.split(" "), b = n.split(" "), sum = 99;
+    if (a.length === b.length) sum = a.reduce(function (t, w, i) { return t + slips(w, b[i]); }, 0);
+    return sum <= 2 ? sum : a.join("") === b.join("") ? 0 : 99;
+  }
+  function score(text, c) { return Math.min.apply(0, names(c).map(function (n) { return match(text, n); })); }
+  // ok: right. other: clearly the name of something else. vague: part of the right name. Otherwise it was not recognised.
   function judge(sys, card, typed) {
     var text = norm(typed), own, other = null, best = 99;
     if (!text) return { empty: true };
     // Cards that share a name (Kupffer cell, Kupffer cells) are not rivals.
     var mine = names(card).map(one);
     own = score(text, card);
+    if (!own) return { ok: true };
     sys.cards.forEach(function (c) { if (!c.name || names(c).some(function (n) { return mine.indexOf(one(n)) > -1; })) return; var d = score(text, c); if (d < best) { best = d; other = c.name; } });
-    if (own < 99 && own <= best) return { ok: true };
-    if (best > 0 && text.length > 3 && names(card).some(function (n) { return has(n, text) || has(n, text.replace(/s$/, "")); })) return { vague: true };
-    return { other: other };
+    if (own < best) return { ok: true };
+    if (!best) return { other: other };
+    if (text.length > 3 && names(card).some(function (n) { return has(n, text) || has(n, one(text)); })) return { vague: true };
+    return {};
   }
 
   /* ---------- image with highlights, zoom and pan ---------- */
@@ -399,7 +415,11 @@ var HISTO = (function () {
         last: n + 1 === items.length && items.every(function (y, k) { return k === n || log[k]; }),
         back: n ? h("button", { "class": "btn", type: "button", onclick: function () { go(n - 1); } }, "Previous") : null,
         // Older saved quizzes do not know which result to put back.
-        undo: past && past.was === undefined ? null : h("button", { "class": "btn", type: "button", onclick: function () { restore(store, x, log[n].was); log[n] = null; save(); show(); } }, "Undo answer")
+        undo: past && past.was === undefined ? null : h("button", { "class": "btn", type: "button", onclick: function () { restore(store, x, log[n].was); log[n] = null; save(); show(); } }, "Undo answer"),
+        right: past && past.was === undefined ? null : h("button", { "class": "btn", type: "button", onclick: function () {
+          var l = log[n]; restore(store, x, l.was);
+          log[n] = { ok: true, a: Object.assign({}, l.a, { ok: true }), was: record(store, x, true) }; save(); show();
+        } }, "I was right")
       }, past);
       if (own) v = own;
       if (items[n + 1]) preload(items[n + 1].sys, items[n + 1].it);
@@ -426,16 +446,18 @@ var HISTO = (function () {
   function nameIt(sys) { run(sys.id + "/name", wrap(sys, named(sys)), askName, nameRow, NAMES); }
   function nameRow(x) { return [h("a", { href: "#/" + x.sys.id + "/slides/" + x.it.img }, x.it.name), x.it.note ? h("p", {}, x.it.note) : null]; }
   function askName(x, side, v, mark, to, past) {
-      var sys = x.sys, c = x.it, tries = 0, over = false, say = h("div", { "aria-live": "polite" });
+      var sys = x.sys, c = x.it, tries = 0, spare = 1, first = "", over = false, say = h("div", { "aria-live": "polite" });
       v.show([c], c, false);
       var input = h("input", { id: "ans", type: "text", autocomplete: "off", autocapitalize: "none", spellcheck: "false" });
       var check = h("button", { "class": "btn main", type: "submit" }, "Check");
       var give = h("button", { "class": "btn", type: "button", onclick: function () { finish(false); } }, "Show answer");
-      function finish(ok) { mark(ok && !tries, { text: input.value, ok: ok }); settle(ok); }
-      function settle(ok) {
+      // first is the answer that was turned down first, kept so that the result can be corrected.
+      function finish(ok) { var good = ok && !tries, a = { text: input.value, ok: ok, first: good ? "" : first }; mark(good, a); settle(ok, a.first); }
+      function settle(ok, first) {
         over = true; input.disabled = true; check.textContent = to.last ? "See results" : "Next";
         if (to.undo) give.replaceWith(to.undo); else give.remove();
-        say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + c.name : c.name), c.note && h("p", {}, c.note)));
+        say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + c.name : c.name), c.note && h("p", {}, c.note)),
+          first && to.right ? h("div", { "class": "fix" }, h("span", {}, "You wrote \u201c" + first + "\u201d."), to.right) : "");
         check.focus({ preventScroll: true });
         document.onkeydown = function (e) { moveKeys(e, to, true); };
       }
@@ -445,11 +467,14 @@ var HISTO = (function () {
         var r = judge(sys, c, input.value);
         if (r.empty) return input.focus();
         if (r.ok) return finish(true);
-        if (!r.vague && ++tries > 1) return finish(false);
-        say.replaceChildren(h("div", { "class": "say" + (r.vague ? "" : " bad") }, h("strong", {}, r.vague ? "Close. Be more specific." : r.other ? "Not " + lower(r.other) + ". Try once more." : "Not quite. Try once more.")));
+        first = first || input.value.trim();
+        // The first answer it does not recognise is free, because it may be a typo or a name the site does not know.
+        var free = r.vague || !r.other && spare-- > 0;
+        if (!free && ++tries > 1) return finish(false);
+        say.replaceChildren(h("div", { "class": "say" + (free ? "" : " bad") }, h("strong", {}, r.vague ? "Close. Be more specific." : free ? "I don\u2019t recognise that. Check the spelling or try another name. This doesn\u2019t count as a try." : r.other ? "Not " + lower(r.other) + ". Try once more." : "Not quite. Try once more.")));
         input.select();
       } }, h("label", { "for": "ans" }, c.ask || "What is highlighted?"), input, h("div", { "class": "row" }, to.back, check, give)), say);
-      if (past) { input.value = past.a ? past.a.text : ""; settle(past.a ? past.a.ok : past.ok); return; }
+      if (past) { input.value = past.a ? past.a.text : ""; settle(past.a ? past.a.ok : past.ok, !past.ok && past.a ? past.a.first : ""); return; }
       if (matchMedia("(pointer:fine)").matches) input.focus({ preventScroll: true });
   }
 

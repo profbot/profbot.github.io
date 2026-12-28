@@ -60,7 +60,7 @@ HISTO.add({
   },
 
   cards: [
-    {"img": "neutrophil", "ask": "Name this white blood cell.", "name": "Neutrophil", "also": ["polymorph"], "note": "Three to five nuclear lobes. 50 to 70% of white cells. Kills bacteria."},
+    {"img": "neutrophil", "ask": "Name this white blood cell.", "name": "Neutrophil", "also": ["polymorph", "neutrophil polymorph", "pmn", "polymorphonuclear leukocyte", "polymorphonuclear neutrophil"], "note": "Three to five nuclear lobes. 50 to 70% of white cells. Kills bacteria."},
     {"img": "eosinophil", "ask": "Name this white blood cell.", "name": "Eosinophil", "note": "Two nuclear lobes with large red granules. Kills parasites and modulates inflammation."},
     {"img": "basophil", "ask": "Name this white blood cell.", "name": "Basophil", "note": "Dark blue granules hide the nucleus. Releases histamine. Under 1% of white cells."},
     {"img": "lymphocyte", "ask": "Name this white blood cell.", "name": "Lymphocyte", "note": "Round dark nucleus with a thin rim of cytoplasm."},
@@ -79,7 +79,7 @@ HISTO.add({
     {"img": "cml-marrow", "note": "Hypercellular marrow with many maturing granulocytes."},
     {"img": "cml-blood", "ask": "Which leukaemia shows granulocytes at every stage of maturation?", "name": "Chronic myeloid leukaemia", "also": ["cml", "chronic myeloid leukemia"], "note": "Neutrophils, bands, metamyelocytes and myelocytes, with eosinophils and basophils."},
     {"img": "band", "ask": "Name the arrowed cell.", "name": "Band form", "also": ["band cell", "band neutrophil", "band", "stab cell"], "note": "Horseshoe nucleus that has not yet divided into lobes."},
-    {"img": "segmented", "ask": "Name the arrowed cell.", "name": "Neutrophil", "also": ["segmented neutrophil"], "note": "Segmented nucleus."},
+    {"img": "segmented", "ask": "Name the arrowed cell.", "name": "Neutrophil", "also": ["segmented neutrophil", "neutrophil polymorph", "polymorph", "pmn", "polymorphonuclear leukocyte", "polymorphonuclear neutrophil"], "note": "Segmented nucleus."},
     {"img": "myelocyte", "ask": "Name the arrowed cell.", "name": "Myelocyte", "note": "Immature granulocyte with a round or oval nucleus."},
     {"img": "philadelphia", "note": "t(9;22) creates BCR-ABL on a shortened chromosome 22."},
     {"img": "imatinib", "note": "Imatinib (IM) sits in the ATP site, so the kinase cannot act."},
@@ -123,7 +123,7 @@ HISTO.add({
     {"img": "all", "ask": "These blasts are from a child with acute lymphoblastic leukaemia. Name them.", "name": "Lymphoblasts", "also": ["lymphoblast"], "note": "Large blasts with little cytoplasm and no granules. Immunophenotyping confirms the type."},
     {"img": "cll", "ask": "An older adult has a very high count of small, mature lymphocytes. Which leukaemia is this?", "name": "Chronic lymphocytic leukaemia", "also": ["cll", "chronic lymphocytic leukemia"], "note": "Many small, mature lymphocytes with dense nuclei and thin cytoplasm."},
     {"img": "smear-cells", "at": [{"e": [377, 350, 58, 44, 0]}, {"e": [742, 440, 66, 52, 0]}, {"e": [1040, 402, 52, 52, 0]}], "name": "Smear cells", "also": ["smudge cells", "smear cell", "smudge cell", "basket cells"], "note": "Fragile lymphocytes that burst when the film was made. Common in CLL."},
-    {"img": "burkitt", "at": [{"e": [447, 232, 36, 40, 0]}, {"e": [180, 348, 40, 42, 0]}, {"e": [196, 640, 42, 42, 0]}], "ask": "Name the pale cells scattered through this lymphoma.", "name": "Macrophages", "also": ["macrophage", "tingible body macrophages", "tingible body macrophage"], "note": "Pale cells that clear dead tumour cells. They are the stars in the starry sky."},
+    {"img": "burkitt", "at": [{"e": [447, 232, 36, 40, 0]}, {"e": [180, 348, 40, 42, 0]}, {"e": [196, 640, 42, 42, 0]}], "ask": "Name the pale cells scattered through this lymphoma.", "name": "Macrophages", "also": ["macrophage", "tingible body macrophages", "tingible body macrophage", "histiocytes"], "note": "Pale cells that clear dead tumour cells. They are the stars in the starry sky."},
     {"img": "follicular", "note": "Crowded follicles of similar size replace the normal structure of the node."},
     {"img": "myeloma", "at": [{"e": [932, 450, 58, 56, 0]}, {"e": [335, 536, 56, 56, 0]}], "ask": "Name the large cells with a nucleus to one side.", "name": "Plasma cells", "also": ["plasma cell", "myeloma cells", "myeloma cell"], "note": "The nucleus sits to one side, with plenty of blue cytoplasm."},
     {"img": "lymphoid-origins", "note": "Each lymphoid cancer resembles a stage of normal B or T cell development."},

@@ -35,7 +35,7 @@ Shapes are in image pixels: `{"e": [cx, cy, rx, ry, angle]}`, `{"p": [[x, y], ..
 
 ## Saved progress
 
-Results and unfinished quizzes are kept in the visitor's own browser (localStorage), and are not sent anywhere. Undoing an answer puts the earlier result back. Rewording a question resets its result. Name it results are kept separately: they feed the weak labels list, but do not count towards the stats on the home page. Click on it and Look-alikes work the same way.
+Results and unfinished quizzes are kept in the visitor's own browser (localStorage), and are not sent anywhere. Undoing an answer puts the earlier result back. "I was right" in Name it changes a result the checker got wrong. Rewording a question resets its result. Name it results are kept separately: they feed the weak labels list, but do not count towards the stats on the home page. Click on it and Look-alikes work the same way.
 
 ## Why it stays fast
 
