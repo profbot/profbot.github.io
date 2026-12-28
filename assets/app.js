@@ -488,9 +488,12 @@ var HISTO = (function () {
     function hint(bad, text) { say.replaceChildren(h("div", { "class": "say" + (bad ? " bad" : "") }, h("strong", {}, text))); }
     side.append(h("p", { "class": "lead" }, f.ask), h("p", { "class": "count" }, "Click or tap the slide. Use + to zoom in."), say, row);
     if (past) { seen = past.a.seen; settle(past.a.ok); return; }
+    v.hide(f.cover);
     v.pick(function (p) {
-      if (hits(f.spots, p, slack)) { seen.push(p); return finish(true); }
-      if (hits(f.maybe, p, slack)) return hint(false, "That one is not clear enough to count. Pick a better example.");
+      // In a mixed picture only some cells are marked. A cell marked as another type is wrong, and an unmarked one does not count.
+      var rival = f.mixed && finds(sys).some(function (o) { return o !== f && o.img === f.img && (f.within || []).indexOf(o.name) < 0 && hits(o.spots, p, 0); });
+      if (!rival && hits(f.spots, p, slack)) { seen.push(p); return finish(true); }
+      if (!rival && (f.mixed || hits(f.maybe, p, slack))) return hint(false, "That one is not clear enough to count. Pick a better example.");
       seen.push(p); v.dot(p);
       if (tries++) return finish(false);
       var other = thing(sys, f, p);
