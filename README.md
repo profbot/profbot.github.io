@@ -4,7 +4,7 @@ Histology practice by system. Each system has questions, a naming quiz, structur
 
 ## Before you make it public
 
-Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (every system except perinatal has some). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
+Only some images are cleared for public use: the Human Protein Atlas slides (renal), and the pictures with a credit below them on the site (every system except gastrointestinal and perinatal has some). All the others come from lecture slides, handouts and textbooks. Several are marked with a copyright notice, such as Elsevier or Wolters Kluwer. A GitHub Pages site is normally public, so get permission or swap those images for open ones.
 
 To publish only some systems, delete the other lines from `systems/registry.js` **and** delete their folders. A folder left in a public repository can still be seen.
 
@@ -39,7 +39,7 @@ Results and unfinished quizzes are kept in the visitor's own browser (localStora
 
 ## Why it stays fast
 
-The first page loads only the list of systems and nine small pictures. A system's data loads when you open it, and each image loads when it is needed. Extra systems do not slow the first page.
+The first page loads only the list of systems and ten small pictures. A system's data loads when you open it, and each image loads when it is needed. Extra systems do not slow the first page.
 
 ## Credits
 

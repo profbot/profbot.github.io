@@ -34,7 +34,7 @@ var HISTO = (function () {
     if (item && item.img) new Image().src = src(sys.id, item.img);
     if (item && item.a) [item.a, item.b].forEach(function (d) { new Image().src = src(d.sys || sys.id, d.img); });
   }
-  function lower(t) { return /^([A-Z]{2}|Burkitt|Purkinje|Toxoplasma|Heinz|Perls|Peyer|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function lower(t) { return /^([A-Z]{2}|Burkitt|Purkinje|Toxoplasma|Heinz|Perls|Peyer|Brunner|Gleason|Langhans|Hassall|Bowman|Kupffer|Councilman|H[eoü]r|Graves|Hashimoto|Leydig|Sertoli|Reed|Libman|Aschoff|Call|Type|CIN)/.test(t) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
 
   /* ---------- saved progress ---------- */
   // Kept in this browser only. If storage is blocked, it lasts until the page closes.
