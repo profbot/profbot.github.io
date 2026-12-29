@@ -28,7 +28,7 @@ To use it on your own computer, open `index.html`.
 
 Both are optional lists in `module.js`:
 
-- `finds`: `img`, `name`, `ask`, `note` and `spots`, which must mark **every** place on the slide that is right. Use `maybe` for places that are too unclear to count either way. When a picture has too many cells to mark them all, set `mixed` to true: marked cells of another type are wrong, and unmarked ones do not count. List the names of any larger structures the cells sit inside under `within`. `cover` hides printed text, as for the look-alikes.
+- `finds`: `img`, `name`, `ask`, `note` and `spots`, which must mark **every** place on the slide that is right. Use `maybe` for places that are too unclear to count either way. When a picture has too many cells to mark them all, set `mixed` to true: marked cells of another type are wrong, and unmarked ones do not count (the third unmarked pick shows the answer). Leave `mixed` out when every right cell is marked. List the names of any larger structures the cells sit inside under `within`. `cover` hides printed text, as for the look-alikes.
 - `pairs`: two sides, `a` and `b`, each with `img`, `name` and `tell`, plus a `key` that says how to separate them. A side can also have `ask` (the name with "a" or "the", for the question), `mark` (the name of a label to highlight) or `at` (shapes to highlight), `cover` (boxes over printed text) and `sys` (when the picture is in another system).
 
 Shapes are in image pixels: `{"e": [cx, cy, rx, ry, angle]}`, `{"p": [[x, y], ...]}` for an area, or `{"l": [[x, y], ...], "width": n}` for a line.

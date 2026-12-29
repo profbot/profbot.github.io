@@ -210,7 +210,7 @@ var HISTO = (function () {
       if (picked && from && Math.hypot(p[0] - from[0], p[1] - from[1]) < 8) picked([Math.round((p[0] - x) / z * k), Math.round((p[1] - y) / z * k)]);
     });
     function pick(fn) { picked = fn; view.classList.toggle("pick", !!fn); }
-    function dot(p, ok) { svg.append(s("circle", { cx: p[0], cy: p[1], r: im.w / 90, "class": "dot" + (ok ? " good" : "") })); }
+    function dot(p, ok) { svg.append(s("circle", { cx: p[0], cy: p[1], r: im.w / 90, "class": "dot" + (ok ? " good" : p[2] ? " soft" : "") })); }
     view.addEventListener("dblclick", function (e) { if (picked) return; var p = pos(e); if (z > 1.01) zoomAt(0.01, 0, 0); else zoomAt(2.5, p[0], p[1]); });
     view.addEventListener("wheel", function (e) { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); var p = pos(e); zoomAt(Math.exp(-e.deltaY * .01), p[0], p[1]); }, { passive: false });
     function reframe() {
@@ -497,14 +497,15 @@ var HISTO = (function () {
     return best;
   }
   function askFind(x, side, v, mark, to, past) {
-    var sys = x.sys, f = x.it, tries = 0, seen = [], say = h("div", { "aria-live": "polite" }), slack = v.width * .012;
+    var sys = x.sys, f = x.it, tries = 0, soft = 0, seen = [], say = h("div", { "aria-live": "polite" }), slack = v.width * .012;
     var give = h("button", { "class": "btn", type: "button", onclick: function () { finish(false); } }, "Show answer"), row = h("div", { "class": "row" }, to.back, give);
-    function finish(ok) { mark(ok && !tries, { ok: ok, seen: seen }); settle(ok); }
+    function finish(ok) { mark(ok && !tries, { ok: ok, seen: seen, soft: soft }); settle(ok); }
     function settle(ok) {
       var go = h("button", { "class": "btn main", type: "button", onclick: to.next }, to.last ? "See results" : "Next");
       v.pick(null); v.show([], { at: f.spots }, false);
       seen.forEach(function (p, n) { v.dot(p, ok && n === seen.length - 1); });
-      say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + f.name : "Outlined on the slide: " + lower(f.name)), h("p", {}, f.note)));
+      say.replaceChildren(h("div", { "class": "say " + (ok ? "good" : "bad") }, h("strong", {}, ok ? "Yes: " + f.name : "Outlined on the slide: " + lower(f.name)), h("p", {}, f.note)),
+        !ok && soft && to.right ? h("div", { "class": "fix" }, h("span", {}, "You picked " + (soft === 1 ? "a spot" : soft + " spots") + " I haven\u2019t marked. If one was right:"), to.right) : "");
       give.replaceWith(go); if (to.undo) row.append(to.undo);
       go.focus({ preventScroll: true });
       if (go.getBoundingClientRect().bottom > innerHeight) go.scrollIntoView({ block: "end" });
@@ -512,13 +513,18 @@ var HISTO = (function () {
     }
     function hint(bad, text) { say.replaceChildren(h("div", { "class": "say" + (bad ? " bad" : "") }, h("strong", {}, text))); }
     side.append(h("p", { "class": "lead" }, f.ask), h("p", { "class": "count" }, "Click or tap the slide. Use + to zoom in."), say, row);
-    if (past) { seen = past.a.seen; settle(past.a.ok); return; }
+    if (past) { seen = past.a.seen; soft = past.a.soft || 0; settle(past.a.ok); return; }
     v.hide(f.cover);
     v.pick(function (p) {
       // In a mixed picture only some cells are marked. A cell marked as another type is wrong, and an unmarked one does not count.
+      // The third pick that does not count shows the answer, so a question can never go on for ever.
       var rival = f.mixed && finds(sys).some(function (o) { return o !== f && o.img === f.img && (f.within || []).indexOf(o.name) < 0 && hits(o.spots, p, 0); });
       if (!rival && hits(f.spots, p, slack)) { seen.push(p); return finish(true); }
-      if (!rival && (f.mixed || hits(f.maybe, p, slack))) return hint(false, "That one is not clear enough to count. Pick a better example.");
+      if (!rival && (f.mixed || hits(f.maybe, p, slack))) {
+        p.push(1); seen.push(p); v.dot(p);
+        if (++soft > 2) return finish(false);
+        return hint(false, (hits(f.maybe, p, slack) ? "That spot is not clear enough to count." : "I haven\u2019t marked that spot, so I can\u2019t tell.") + " Try another one. " + (soft === 1 ? "Two more like this" : "One more like this") + " and I\u2019ll show the answer.");
+      }
       seen.push(p); v.dot(p);
       if (tries++) return finish(false);
       var other = thing(sys, f, p);

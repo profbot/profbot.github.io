@@ -222,8 +222,8 @@ HISTO.add({
     {"img":"red-cell-stages","name":"Erythrocyte","ask":"Click on a mature red cell.","note":"No nucleus and no RNA, just haemoglobin.","spots":[{"e":[402,210,38,32]},{"e":[442,290,42,34]},{"e":[492,262,40,36]},{"e":[478,205,34,14]}]},
     {"img":"lead","name":"Nucleated red cell","ask":"Click on the nucleated red cell.","note":"A red cell precursor that left the marrow too early.","spots":[{"e":[111,218,28,28,0]}]},
     {"img":"lead","name":"Basophilic stippling","ask":"Click on the stippled red cell.","note":"Many fine blue dots of leftover RNA. Think of lead poisoning or thalassaemia.","spots":[{"e":[178,242,22,22,0]}],"maybe":[{"e":[182,42,28,28]},{"e":[113,165,28,26]},{"e":[247,80,26,26]},{"e":[248,205,20,22]}]},
-    {"img":"g6pd","name":"Neutrophil","ask":"Click on a neutrophil.","note":"The only cells here with a lobed nucleus.","spots":[{"e":[350,235,34,38]},{"e":[638,52,44,50]}],"mixed":true},
-    {"img":"g6pd","name":"Nucleated red cell","ask":"Click on the nucleated red cell.","note":"A young red cell with a small, dark, round nucleus.","spots":[{"e":[170,456,28,28]}],"mixed":true},
+    {"img":"g6pd","name":"Neutrophil","ask":"Click on a neutrophil.","note":"The only cells here with a lobed nucleus.","spots":[{"e":[350,235,34,38]},{"e":[638,52,44,50]}]},
+    {"img":"g6pd","name":"Nucleated red cell","ask":"Click on the nucleated red cell.","note":"A young red cell with a small, dark, round nucleus.","spots":[{"e":[170,456,28,28]}]},
     {"img":"smear-cells","name":"Intact lymphocytes","ask":"Click on a lymphocyte that has not burst.","note":"Small and dark, with clumped chromatin and almost no cytoplasm.","spots":[{"e":[570,205,28,28]},{"e":[937,50,28,28]},{"e":[415,675,28,28]},{"e":[588,650,28,28]},{"e":[655,622,28,28]},{"e":[772,665,28,28]},{"e":[217,755,28,28]},{"e":[262,850,28,28]},{"e":[395,890,28,28]},{"e":[1040,835,28,28]},{"e":[1240,775,28,28]},{"e":[1222,912,28,28]},{"e":[50,495,28,28]},{"e":[15,125,28,28]}],"mixed":true}
   ],
 
