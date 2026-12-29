@@ -277,6 +277,8 @@ var HISTO = (function () {
   }
 
   // How many there are of each kind of quiz, and how they have gone: first for everything, then topic by topic.
+  // Topics can be sorted. Choosing the same order again turns it round. The choice lasts until the page is closed.
+  var SORTS = [["A to Z", function (t) { return t.name; }, 1], ["% right", function (t) { return t.done ? t.right / t.done : null; }, -1], ["Total questions", function (t) { return t.n; }, -1]], sorted = { by: 0, way: 1 };
   function stats() {
     var mine = ticket, KINDS = [[STATS, function (sys) { return sys.questions; }], [NAMES, named], [FINDS, finds], [ALIKE, pairs]];
     function add(a) { return a.reduce(function (t, r) { return { n: t.n + r.n, done: t.done + r.done, right: t.right + r.right }; }, { n: 0, done: 0, right: 0 }); }
@@ -290,15 +292,28 @@ var HISTO = (function () {
       var rows = systems.map(function (sys) { return KINDS.map(function (K) { var p = progress(sys.id, K[0]); return { n: K[1](sys).length, done: p.done, right: p.right }; }); });
       var types = KINDS.map(function (K, k) { return add(rows.map(function (r) { return r[k]; })); }), all = add(types);
       var lost = list.filter(function (y) { return !systems.some(function (sys) { return sys.id === y.id; }); }).map(function (y) { return y.name; });
+      var topics = systems.map(function (sys, n) {
+        var sum = add(rows[n]);
+        return { name: sys.title, n: sum.n, done: sum.done, right: sum.right, el: h("details", { "class": "topic" }, h("summary", {}, h("strong", {}, sys.title), h("span", {}, sum.n + " in total"), h("small", {}, tally(sum))),
+          h("div", { "class": "tiles" }, rows[n].map(function (r, k) { return tile(r, k, sys.id); }))) };
+      });
+      var box = h("div"), btns = SORTS.map(function (S, k) { return h("button", { type: "button", onclick: function () { sorted = { by: k, way: sorted.by === k ? -sorted.way : S[2] }; sort(); } }); });
+      function sort() {
+        var key = SORTS[sorted.by][1];
+        // Topics that are not started have no % right, so they always come last.
+        topics.sort(function (a, b) { var x = key(a), y = key(b); return (x === null) - (y === null) || (x < y ? -1 : x > y ? 1 : 0) * sorted.way || (a.name < b.name ? -1 : 1); });
+        box.append.apply(box, topics.map(function (t) { return t.el; }));
+        btns.forEach(function (b, k) {
+          var on = k === sorted.by, up = sorted.way > 0;
+          b.textContent = !k ? on && !up ? "Z to A" : "A to Z" : SORTS[k][0] + (on ? up ? " \u2191" : " \u2193" : "");
+          b.setAttribute("aria-pressed", String(on)); b.title = k && on ? (up ? "Lowest" : "Highest") + " first" : "";
+        });
+      }
       main.replaceChildren(h("h1", {}, "Stats"), lost.length ? h("div", { "class": "say bad lost" }, h("strong", {}, "Not counted, because it did not load: " + lost.join(", ")), h("p", {}, "Refresh the page to try again.")) : "",
         h("div", { "class": "part" }, h("h2", {}, "By question type"), h("p", { "class": "count" }, all.n.toLocaleString("en-GB") + " in total - " + tally(all))),
-        h("div", { "class": "tiles" }, types.map(function (r, k) { return tile(r, k); })), h("div", { "class": "part" }, h("h2", {}, "By topic")),
-        h("div", {}, systems.map(function (sys, n) {
-          var sum = add(rows[n]);
-          return h("details", { "class": "topic" }, h("summary", {}, h("strong", {}, sys.title), h("span", {}, sum.n + " in total"), h("small", {}, tally(sum))),
-            h("div", { "class": "tiles" }, rows[n].map(function (r, k) { return tile(r, k, sys.id); })));
-        })),
+        h("div", { "class": "tiles" }, types.map(function (r, k) { return tile(r, k); })), h("div", { "class": "part" }, h("h2", {}, "By topic"), h("div", { "class": "sort", role: "group", "aria-label": "Sort topics by" }, h("span", { "class": "count" }, "Sort by"), btns)), box,
         h("p", { "class": "count note" }, "% right goes by your latest answer. In Name it and Click on it, only a right first try counts."));
+      sort();
     });
   }
 
