@@ -4,7 +4,7 @@
 var HISTO = (function () {
   "use strict";
   var list = [], loaded = {}, stop = null, ticket = 0;
-  var main = document.getElementById("main"), nav = document.getElementById("nav"), foot = document.getElementById("foot");
+  var main = document.getElementById("main"), nav = document.getElementById("nav"), foot = document.getElementById("foot"), here = document.getElementById("stats");
   var MODES = [["questions", "Questions"], ["name", "Name it"], ["find", "Click on it"], ["pairs", "Look-alikes"], ["slides", "Slides"]];
 
   /* ---------- helpers ---------- */
@@ -274,6 +274,32 @@ var HISTO = (function () {
       if (!sure) { sure = true; e.target.textContent = "Click again to delete all your stats"; return; }
       write(STATS, {}); write(NAMES, {}); write(FINDS, {}); write(ALIKE, {}); write(SESSION, {}); route();
     } }, "Reset my stats")));
+  }
+
+  // How many there are of each kind of quiz, and how they have gone: first for everything, then topic by topic.
+  function stats() {
+    var mine = ticket, KINDS = [[STATS, function (sys) { return sys.questions; }], [NAMES, named], [FINDS, finds], [ALIKE, pairs]];
+    function add(a) { return a.reduce(function (t, r) { return { n: t.n + r.n, done: t.done + r.done, right: t.right + r.right }; }, { n: 0, done: 0, right: 0 }); }
+    function tile(r, k, id) {
+      return h(id ? "a" : "div", { "class": "tile", href: id && "#/" + id + "/" + MODES[k][0] }, h("span", {}, MODES[k][1]), h("b", {}, r.n),
+        h("i", { "class": "bar", "aria-hidden": "true" }, h("i", { style: "width:" + 100 * r.right / (r.n || 1) + "%" }), h("i", { "class": "no", style: "width:" + 100 * (r.done - r.right) / (r.n || 1) + "%" })), h("small", {}, tally(r)));
+    }
+    main.append(h("p", {}, "Loading..."));
+    loadAll(list.map(function (y) { return y.id; }), function (systems) {
+      if (mine !== ticket) return;
+      var rows = systems.map(function (sys) { return KINDS.map(function (K) { var p = progress(sys.id, K[0]); return { n: K[1](sys).length, done: p.done, right: p.right }; }); });
+      var types = KINDS.map(function (K, k) { return add(rows.map(function (r) { return r[k]; })); }), all = add(types);
+      var lost = list.filter(function (y) { return !systems.some(function (sys) { return sys.id === y.id; }); }).map(function (y) { return y.name; });
+      main.replaceChildren(h("h1", {}, "Stats"), lost.length ? h("div", { "class": "say bad lost" }, h("strong", {}, "Not counted, because it did not load: " + lost.join(", ")), h("p", {}, "Refresh the page to try again.")) : "",
+        h("div", { "class": "part" }, h("h2", {}, "By question type"), h("p", { "class": "count" }, all.n.toLocaleString("en-GB") + " in total - " + tally(all))),
+        h("div", { "class": "tiles" }, types.map(function (r, k) { return tile(r, k); })), h("div", { "class": "part" }, h("h2", {}, "By topic")),
+        h("div", {}, systems.map(function (sys, n) {
+          var sum = add(rows[n]);
+          return h("details", { "class": "topic" }, h("summary", {}, h("strong", {}, sys.title), h("span", {}, sum.n + " in total"), h("small", {}, tally(sum))),
+            h("div", { "class": "tiles" }, rows[n].map(function (r, k) { return tile(r, k, sys.id); })));
+        })),
+        h("p", { "class": "count note" }, "% right goes by your latest answer. In Name it and Click on it, only a right first try counts."));
+    });
   }
 
   // Weak items: the ones answered wrongly last time. Every system is ticked to begin with.
@@ -625,9 +651,10 @@ var HISTO = (function () {
   }
 
   /* ---------- loading and moving between pages ---------- */
-  function load(id, then) {
+  // A file that fails is tried once more, because one lost connection would leave a whole system out.
+  function load(id, then, again) {
     if (loaded[id]) return then(loaded[id]);
-    document.head.append(h("script", { src: "systems/" + id + "/module.js", onload: function () { if (loaded[id]) prune(loaded[id]); then(loaded[id]); }, onerror: function () { then(null); } }));
+    document.head.append(h("script", { src: "systems/" + id + "/module.js", onload: function () { if (loaded[id]) prune(loaded[id]); then(loaded[id]); }, onerror: function () { if (again) then(null); else setTimeout(function () { load(id, then, true); }, 600); } }));
   }
   // Loads several systems and passes on the ones that worked.
   function loadAll(ids, then) {
@@ -640,6 +667,8 @@ var HISTO = (function () {
     if (stop) { stop(); stop = null; }
     var p = location.hash.replace(/^#\/?/, "").split("/"), y = list.filter(function (l) { return l.id === p[0]; })[0], mode = p[1] || "questions", mine = ++ticket;
     main.replaceChildren(); nav.replaceChildren(); foot.replaceChildren(); window.scrollTo(0, 0);
+    if (p[0] === "stats") here.setAttribute("aria-current", "page"); else here.removeAttribute("aria-current");
+    if (p[0] === "stats") { document.title = "Stats"; credit(); return stats(); }
     if (WEAK[p[0]]) {
       document.title = WEAK[p[0]].title; credit();
       Object.keys(WEAK).forEach(function (k) { nav.append(h("a", { href: "#/" + k, "aria-current": k === p[0] ? "page" : null }, WEAK[k].tab)); });
