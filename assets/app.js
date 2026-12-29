@@ -134,10 +134,12 @@ var HISTO = (function () {
     var mine = names(card).map(one);
     own = score(text, card);
     if (!own) return { ok: true };
+    // Answers that are right but leave out the point of the question, such as keratinised.
+    if ((card.vague || []).some(function (n) { return one(norm(n)) === one(text); })) return { vague: true };
     sys.cards.forEach(function (c) { if (!c.name || names(c).some(function (n) { return mine.indexOf(one(n)) > -1; })) return; var d = score(text, c); if (d < best) { best = d; other = c.name; } });
     if (own < best) return { ok: true };
     if (!best) return { other: other };
-    if (text.length > 3 && names(card).some(function (n) { return has(n, text) || has(n, one(text)); })) return { vague: true };
+    if (text.length > 3 && names(card).some(function (n) { return (has(n, text) || has(n, one(text))) && !has(n, "non " + text); })) return { vague: true };
     return {};
   }
 
