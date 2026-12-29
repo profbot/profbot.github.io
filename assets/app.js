@@ -466,6 +466,8 @@ var HISTO = (function () {
       side.append(h("form", { onsubmit: function (e) {
         e.preventDefault();
         if (over) return to.next();
+        // A question mark means "I don't know", the same as Show answer.
+        if (/^[\s?]*\?[\s?]*$/.test(input.value)) return finish(false);
         var r = judge(sys, c, input.value);
         if (r.empty) return input.focus();
         if (r.ok) return finish(true);
